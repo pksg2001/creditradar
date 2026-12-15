@@ -121,18 +121,23 @@ def beneish_m_score(current_year: YearFinancials, prior_year: YearFinancials) ->
 
     Needs two consecutive years (an annual report shows both).
     Above -1.78 = higher likelihood of manipulation (RED); otherwise GREEN.
-    Returns all 8 indices with what each one means, and the 3 biggest
-    contributors, so the result can be explained rather than just quoted.
+    Returns all 8 indices with what each one means, and up to 3 "red_drivers":
+    the indices that moved furthest in the risky direction versus last year.
     """
     idx = beneish_indices(current_year, prior_year)
     contributions = {k: BENEISH_WEIGHTS[k] * v for k, v in idx.items()}
     score = BENEISH_CONSTANT + sum(contributions.values())
-    top = sorted(contributions, key=contributions.get, reverse=True)[:3]
+    # Rank by how far each index moved from "normal" (1.0 = no change; TATA's normal is 0),
+    # weighted. An unchanged index pushes the score up by its weight alone, so raw
+    # contribution would wrongly blame it.
+    neutral = {k: (0.0 if k == "TATA" else 1.0) for k in idx}
+    push = {k: BENEISH_WEIGHTS[k] * (idx[k] - neutral[k]) for k in idx}
+    top = [k for k in sorted(push, key=push.get, reverse=True) if push[k] > 0][:3]
     return {
         "value": round(score, 2),
         "status": "RED" if score > BENEISH_THRESHOLD else "GREEN",
         "indices": {k: {"value": round(v, 3), "contribution": round(contributions[k], 3),
                         "meaning": BENEISH_MEANING[k]} for k, v in idx.items()},
-        "top_contributors": top,
+        "red_drivers": top,
         "rule": f"RED if M > {BENEISH_THRESHOLD}",
     }

@@ -39,6 +39,7 @@ def test_beneish_no_change_is_clean():
     r = forensics.beneish_m_score(BASE, BASE)
     assert r["value"] == -2.48 and r["status"] == "GREEN"
     assert r["indices"]["DSRI"]["value"] == 1.0
+    assert r["red_drivers"] == []                # nothing changed, nothing to blame
 
 
 def test_beneish_accruals_trigger_red():
@@ -47,7 +48,7 @@ def test_beneish_accruals_trigger_red():
     cur = dict(BASE, net_profit=280)
     r = forensics.beneish_m_score(cur, BASE)
     assert r["value"] == -1.54 and r["status"] == "RED"
-    assert r["top_contributors"][0] == "TATA"     # 4.679*0.2 = 0.936 beats SGI 0.892
+    assert r["red_drivers"] == ["TATA"]          # the only index that moved
 
 
 def test_beneish_receivables_jump():
@@ -55,3 +56,4 @@ def test_beneish_receivables_jump():
     cur = dict(BASE, trade_receivables=200)
     r = forensics.beneish_m_score(cur, BASE)
     assert r["indices"]["DSRI"]["value"] == 2.0
+    assert r["red_drivers"][0] == "DSRI"
