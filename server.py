@@ -1,18 +1,24 @@
+"""CreditRadar MCP server: exposes credit-risk tools to Claude Desktop.
+
+Never use print() here: stdout carries the MCP protocol.
+"""
 from mcp.server.mcpserver import MCPServer
+
+import ratios
 
 mcp = MCPServer("creditradar")
 
-@mcp.tool()
-def current_ratio(current_assets: float, current_liabilities: float) -> float:
-    """Liquidity check: current assets divided by current liabilities.
-    Below 1.0 means short-term obligations exceed short-term assets."""
-    return round(current_assets / current_liabilities, 2)
-
-@mcp.tool()
-def debt_to_equity(total_debt: float, shareholders_equity: float) -> float:
-    """Leverage check: total debt divided by shareholders' equity.
-    Above 2.0 is usually a warning sign for non-financial companies."""
-    return round(total_debt / shareholders_equity, 2)
+# Ratio tools. Each returns {"value", "status", "rule", "note"}.
+# Claude reads each function's docstring to decide when to call it.
+for tool in (
+    ratios.current_ratio,
+    ratios.debt_to_equity,
+    ratios.interest_coverage,
+    ratios.dscr,
+    ratios.cash_flow_quality,
+    ratios.receivable_days,
+):
+    mcp.tool()(tool)
 
 if __name__ == "__main__":
     mcp.run()
