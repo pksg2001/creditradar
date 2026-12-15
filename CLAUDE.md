@@ -1,7 +1,9 @@
 # CreditRadar
 
-A Python MCP server for credit-risk analysis of Indian listed companies:
-financial ratios, forensic accounting scores and governance red flags.
+An AI credit committee for Indian corporate lending. Claude plays three roles
+(Analyst, Skeptic, Chair) over a company's annual report; this MCP server gives
+it tested tools for every calculation: financial ratios, forensic accounting
+scores and governance red flags.
 
 ## Layout
 
@@ -9,7 +11,9 @@ financial ratios, forensic accounting scores and governance red flags.
 - `ratios.py`: financial ratios (liquidity, leverage, coverage, cash flow, receivables)
 - `forensics.py`: Altman Z''-score and Beneish M-score
 - `governance.py`: governance checklist
-- `data/`: input files (e.g. annual-report PDFs)
+- `raw_reports/`: annual-report PDFs and trimmed `*_key.pdf` copies (git-ignored)
+- `trim.py`: cuts a report down to the pages the committee needs
+- `data/`: extracted figures per company and year, each with its page number
 - `reports/`: generated output
 - `tests/`: pytest tests
 
@@ -21,3 +25,7 @@ financial ratios, forensic accounting scores and governance red flags.
 - The virtual environment is at `.venv`. Install with
   `.venv/bin/pip install -r requirements.txt`; run tests with
   `.venv/bin/python -m pytest`.
+- Every figure and red flag must carry the page number it came from.
+- No hindsight: judge a company only on information in that year's report.
+- Formulas live in Python; Claude never does the arithmetic itself.
+- Thresholds are rules of thumb; keep them in one place and state them openly.

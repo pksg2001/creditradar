@@ -1,5 +1,8 @@
-# Credit-Radar
-An AI credit early-warning tool that reads Indian annual reports and flags financial, forensic and governance red flags before default.
+# CreditRadar
+
+**An AI credit committee for Indian corporate lending.** CreditRadar reads a company's annual report, debates the credit risk the way a bank's credit committee does, and writes a credit memo where every figure and red flag links to a page in the report.
+
+Built on Claude with the Model Context Protocol (MCP): Claude does the reading and judgement, tested Python does every calculation.
 
 ## Problem Statement
 
@@ -8,3 +11,43 @@ An AI credit early-warning tool that reads Indian annual reports and flags finan
 - Ratios like debt-to-equity and interest coverage only capture what the numbers show, and those numbers can look healthy while hiding pressure underneath.
 - Governance risks such as promoter share pledging, loans to group companies, auditor qualifications and large contingent liabilities sit in the text, not the ratios.
 - CreditRadar reads both the numbers and the fine print, so an analyst gets an early, evidence-backed warning instead of a late surprise.
+
+## How it works
+
+| Step | Who | What happens |
+| --- | --- | --- |
+| 1 | Analyst (Claude) | Reads the annual report, extracts figures with page numbers, builds the lending case |
+| 2 | CreditRadar tools (Python, via MCP) | Compute ratios, forensic scores and governance flags, the same way every time |
+| 3 | Skeptic (Claude) | Attacks the analyst's case: hidden related-party loans, auditor remarks, claims the numbers contradict |
+| 4 | Chair (Claude) | Weighs both sides and records a verdict: Lend, Lend with conditions, or Decline |
+
+**Why this design:** the AI never does arithmetic, every claim carries a page reference, and a dedicated skeptic stops a single AI pass from agreeing with itself.
+
+## Backtest
+
+The committee is tested only on reports published **before** trouble surfaced:
+
+| Company | Report | Outcome later |
+| --- | --- | --- |
+| Jet Airways | FY2017-18 | Stopped flying, April 2019 |
+| Cox & Kings | FY2017-18 | Insolvency, October 2019 |
+| Future Retail | FY2018-19 | Default and insolvency |
+| Asian Paints | FY2017-18 | Healthy (control) |
+| Titan | FY2017-18 | Healthy (control) |
+
+Results: *in progress.*
+
+## Status
+
+- [x] MCP server connected to Claude Desktop
+- [x] 6 credit ratios with RED / AMBER / GREEN status and stated rules
+- [x] Forensic scores: Altman Z'' (bankruptcy risk) and Beneish M (earnings manipulation), with the drivers behind each score
+- [x] 17 automated tests
+- [ ] Evidence-linked data extraction (every figure with its page)
+- [ ] Governance red flags: pledging, related-party exposure, auditor remarks, contingent liabilities
+- [ ] Credit committee workflow (Analyst, Skeptic, Chair)
+- [ ] Backtest scorecard
+
+## Built with
+
+Claude Desktop (Pro plan), MCP Python SDK, Python 3.14, pytest.
