@@ -46,14 +46,14 @@ Neither is enough alone: plain AI is inconsistent and cannot be measured; code a
 - **Arithmetic and definitions:** extraction choices are recorded in each figure's `note` (for example Titan's gold on loan treated as short-term borrowing), so a reviewer can see and challenge every definition.
 - **Spot-checks:** 13 Titan figures and 9 Asian Paints figures were checked by hand against the report pages; all matched.
 - **Why judgement is still needed:** the formulas flagged Titan, a healthy company, RED twice (Beneish M and receivable days). Both were false alarms explained only by reading the report (gold-loan repayments classified as operating cash flow; a cash-sales business with tiny receivables). Code alone would have raised two false alarms; AI alone would not have applied a consistent method.
-- **Baseline test (Day 6):** plain Claude, without CreditRadar, is asked three times in separate chats to calculate Altman Z'' and Beneish M for Jet Airways FY2018. Results are compared with each other and with CreditRadar's result (Altman Z'' = -2.76).
+- **Baseline test (Day 6):** plain Claude, without CreditRadar, is asked three times in separate chats to calculate Altman Z'' and Beneish M for Jet Airways FY2018. Results are compared with each other and with CreditRadar's result (Altman Z'' = -3.67, using retained earnings + general reserve from Note 19; an earlier hand calculation using total other equity gave -2.76 because it wrongly included securities premium).
 
 | Run | Altman Z'' | Beneish M | Inputs or definitions that differed |
 | --- | --- | --- | --- |
 | Plain Claude, run 1 | | | |
 | Plain Claude, run 2 | | | |
 | Plain Claude, run 3 | | | |
-| CreditRadar | -2.76 | | Fixed definitions, page-cited |
+| CreditRadar | -3.67 | -3.44 | Fixed definitions, page-cited (retained earnings from Note 19, p.112) |
 
 *Fill in after the Day 6 baseline test. Report the result honestly, whichever way it goes.*
 
