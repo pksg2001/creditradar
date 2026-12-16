@@ -1,0 +1,50 @@
+{
+  "company": "Asian Paints",
+  "fy": "FY2018",
+  "unit": "INR crore",
+  "pledge": {
+    "pct_of_promoter_shares_pledged": 13.17,
+    "prior_year_pct": 14.59,
+    "detail": "Calculated, not printed. The report gives pledged/encumbered shares as a % of the company's TOTAL shares (note 2, same page): 6.95% at 31-Mar-2018 and 7.70% at 1-Apr-2017. Promoters hold 52.79% at both dates, so 6.95/52.79 = 13.17% and 7.70/52.79 = 14.59% of promoter shares. Largest at year end: Geetanjali Trading 2.69, Smiti Holding 2.22, Sattva Holding 1.37 (% of total company shares).",
+    "evidence": {
+      "page": 93,
+      "quote": "Total 506384482 52.79 7.70 506384482 52.79 6.95 0.00"
+    }
+  },
+  "related_party": {
+    "exposure": 7.49,
+    "detail": "Letters of comfort to banks for a subsidiary 6.76 + advances outstanding 0.73 to entities controlled/significantly influenced by directors or their relatives = 7.49. A letter of comfort is not strictly a guarantee; included to be conservative (0.73 without it). No loans to related parties outstanding; page 211 says the loan to Maxbhumi Developers was fully repaid in the previous year. Prior year: 6.90 letters of comfort, no advances. Excluded as trade items: trade and other receivables 74.96 (associates 8.06, subsidiaries 66.90). Standalone basis.",
+    "evidence": {
+      "page": 210,
+      "quote": "the financial support based on such letters is limited to \u20b9 6.76 crores (Previous year \u20b9 6.90 crores) as on 31st March, 2018."
+    }
+  },
+  "auditor": {
+    "opinion": "unmodified",
+    "emphasis_of_matter": false,
+    "going_concern_doubt": false,
+    "caro_default_reported": false,
+    "detail": "Standalone audit report (Deloitte Haskins & Sells LLP, 10 May 2018), pages 143-149: no qualification, emphasis of matter or going-concern paragraph. Internal financial controls opinion also unmodified (pages 144, 146). CARO clause viii, page 149: 'the Company has not defaulted during the year in repayment of dues to its financial institutions, bankers and government.' Disputed tax dues unpaid 197.72 (page 148). Consolidated audit report is not in the attached pages.",
+    "evidence": {
+      "page": 143,
+      "quote": "give a true and fair view in conformity with the Ind AS and other accounting principles generally accepted in India"
+    }
+  },
+  "contingent": {
+    "total": 212.26,
+    "detail": "Calculated; Note 32(a) prints no total. Letters of comfort 6.76 + tax matters in dispute under appeal 179.04 + other claims 26.46 = 212.26. Prior year 6.90 + 237.15 + 16.96 = 261.01. The 6.76 is also in related_party. Excluded because the note lists them under Commitments: capital commitments 759.16, and letters of credit and bank guarantees issued by bankers 137.08.",
+    "evidence": {
+      "page": 198,
+      "quote": "Tax matters in dispute under appeal 179.04 237.15"
+    }
+  },
+  "restatement": {
+    "found": true,
+    "detail": "Restated for an amalgamation, not reported as an error correction. Opening other equity at 1-Apr-2016 was restated from 5,829.81 to 5,974.96 (+145.15: capital reserve 44.38, retained earnings 100.77), labelled 'Changes on account of amalgamation (Refer Note 31)'. Note 31 is not in the attached pages, so the terms and the effect on the FY2017 comparatives could not be checked. No corrigendum or error correction found in the 31 attached pages. [Kind added from this finding's own description ('Restated for an amalgamation, not reported as an error correction').]",
+    "evidence": {
+      "page": 152,
+      "quote": "Restated balance as at 1st April, 2016 (A) 44.38 0.50 3,666.74 2,282.32 0.87 (19.85) 5,974.96"
+    },
+    "kind": "business_combination"
+  }
+}

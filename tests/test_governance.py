@@ -72,10 +72,29 @@ def test_auditor(change, expected):
     assert governance.score_auditor(f)["status"] == expected
 
 
-def test_restatement_found_is_red_and_quotes_the_page():
-    r = governance.score_restatement({"found": True, "detail": "cash flow corrected",
-                                      "evidence": {"page": 2, "quote": "Corrigendum to the Annual Report"}})
-    assert r["status"] == "RED" and "p.2" in r["evidence"]
+@pytest.mark.parametrize("kind,expected", [
+    ("corrigendum", "RED"),               # Cox & Kings: published report corrected
+    ("error_correction", "RED"),
+    ("accounting_policy_change", "AMBER"),
+    ("business_combination", "GREEN"),    # Asian Paints: restated for an amalgamation
+    ("regrouping", "GREEN"),
+    (None, "RED"),                        # found, but kind not recorded: stay cautious
+])
+def test_restatement_scored_by_kind(kind, expected):
+    f = {"found": True, "kind": kind, "detail": "",
+         "evidence": {"page": 2, "quote": "Corrigendum to the Annual Report"}}
+    r = governance.score_restatement(f)
+    assert r["status"] == expected and "p.2" in r["evidence"]
+
+
+def test_no_restatement_is_green():
+    assert governance.score_restatement({"found": False})["status"] == "GREEN"
+
+
+def test_unknown_restatement_kind_is_refused():
+    bad = findings(restatement={"found": True, "kind": "small typo", "evidence": EV})
+    with pytest.raises(ToolError, match="kind"):
+        store.save_governance("Test Co", "FY2018", "INR crore", **bad)
 
 
 # ---------------------------------------------------------------- save / load / compute_all
@@ -105,8 +124,8 @@ def test_compute_all_includes_governance_reds():
     save_fin()                                   # net worth 400
     store.save_governance("Test Co", "2018", "INR crore",
                           **findings(pledge={"pct_of_promoter_shares_pledged": 55, "evidence": EV},
-                                     restatement={"found": True, "detail": "corrigendum",
-                                                  "evidence": EV}))
+                                     restatement={"found": True, "kind": "corrigendum",
+                                                  "detail": "corrigendum", "evidence": EV}))
     r = store.compute_all("Test Co", "FY2018")
     assert r["governance"]["red_flags"] == ["pledge", "restatement"]
     assert "governance.pledge" in r["summary"]["red_flags"]

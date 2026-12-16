@@ -64,7 +64,14 @@ Record these five findings:
    on loans or interest (independent auditor's report and CARO annexure).
 4. contingent: total contingent liabilities not provided for (contingent liabilities note).
 5. restatement: whether any published figures were corrected or restated
-   (corrigendum, restatement note). If none, set found = false.
+   (corrigendum, restatement note, "restated" balances). If none, set found = false.
+   If found, set kind to exactly one of:
+   - corrigendum: a notice correcting the published report
+   - error_correction: a prior-period error corrected
+   - accounting_policy_change: a policy changed retrospectively
+   - business_combination: comparatives restated for a merger or amalgamation
+   - regrouping: comparatives regrouped or reclassified for presentation only
+   Quote the words that show which kind it is.
 
 Then:
 - Call save_governance with company "{company}" and fy "{fy}". If refused, read the

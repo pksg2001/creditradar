@@ -128,9 +128,20 @@ class ContingentFinding(BaseModel):
     evidence: Evidence
 
 
+RestatementKind = Literal[
+    "corrigendum",               # notice correcting a published report
+    "error_correction",          # prior-period error corrected (Ind AS 8)
+    "accounting_policy_change",  # retrospective change of policy (Ind AS 8)
+    "business_combination",      # restated for a merger/amalgamation (Ind AS 103)
+    "regrouping",                # comparatives regrouped or reclassified for presentation
+]
+
+
 class RestatementFinding(BaseModel):
-    """Corrigendum, restatement or correction of published figures."""
+    """Corrigendum, restatement or correction of published figures, and what kind it is."""
     found: bool
+    kind: Optional[RestatementKind] = Field(
+        default=None, description="Required when found is true: what kind of restatement")
     detail: str = ""
     evidence: Optional[Evidence] = None
 

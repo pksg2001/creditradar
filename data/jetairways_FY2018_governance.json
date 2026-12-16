@@ -1,0 +1,49 @@
+{
+  "company": "Jet Airways",
+  "fy": "FY2018",
+  "unit": "INR crore",
+  "pledge": {
+    "pct_of_promoter_shares_pledged": 0.0,
+    "prior_year_pct": 0.0,
+    "detail": "Report shows NIL pledged or encumbered shares for both promoters (Naresh Goyal 51.00%, Anita Goyal 0.00%) at the start and end of the year.",
+    "evidence": {
+      "page": 42,
+      "quote": "Naresh Goyal 57,933,665 51.00 NIL 57,933,665 51.00 NIL NIL"
+    }
+  },
+  "related_party": {
+    "exposure": 2585.16,
+    "detail": "All to wholly owned subsidiary Jet Lite (India): loans and advances 2,408.38 GROSS + corporate guarantee 176.78 = 2,585.16. Prior year 2,358.38 + 164.41 = 2,522.79. The loan is fully provided for, so the report shows its net balance as nil; gross is used because that is the money lent and still outstanding. Net basis would be 176.78. Guarantee row, page 149: 'Corporate Guarantee by Company on behalf of Subsidiary Company* 17,678 16,441 22,045'. Excluded: equity investments, trade balances, lease deposits with Jetair 1.48, and guarantees received. Standalone basis.",
+    "evidence": {
+      "page": 152,
+      "quote": "Loan of ₹ Nil Lakhs (Net of provision ₹ 240,838 Lakhs 31 March 2018; ₹ 235,838 Lakhs 31 March 2017) is a loan given to the Subsidiary Company to support its operations and is repayable in March 2020."
+    }
+  },
+  "auditor": {
+    "opinion": "unmodified",
+    "emphasis_of_matter": true,
+    "going_concern_doubt": true,
+    "caro_default_reported": false,
+    "detail": "Standalone audit report (B S R & Co. LLP and D T S & Associates, 23 May 2018). Emphasis of Matter on going concern (pages 81-82): depends on the company's initiatives and/or its ability to raise finance or generate cash, including support to subsidiaries. Opinion 'is not modified in respect of this matter' (page 82). Auditors also say the matter 'may have an adverse effect on the functioning of the Company' (page 82, para 2(e)). CARO (viii), page 84: no defaults to financial institutions, banks and debenture holders. CARO (vii)(a), page 83: undisputed interest on service tax of 63.42 was overdue more than six months. Note 52 and Annexure B are not in the attached pages.",
+    "evidence": {
+      "page": 81,
+      "quote": "The appropriateness of assumption of going concern is dependent upon realization of the various initiatives undertaken by the Company"
+    }
+  },
+  "contingent": {
+    "total": 6243.3,
+    "detail": "Calculated; Note 45 prints no total. Guarantees 4,575.82: letters of credit 3,122.18, bank guarantees 1,276.86, corporate guarantee for subsidiary 176.78. Claims 1,667.48: service tax 1,226.96, fringe benefit tax 1.42, civil and consumer suits 123.89, inland air travel tax 4.26, customs 30.10, income tax 39.52, ESIC 29.99, IGST paid under protest 211.34. Prior year 5,176.13. The 176.78 is also in related_party. NOT included, as the note itself leaves them out: 2,205.35 of tax cases won but under departmental appeal, and the unquantified Sahara (SICCL) purchase price dispute. Capital commitments 52,509.13 (page 146) are separate.",
+    "evidence": {
+      "page": 145,
+      "quote": "Letters of Credit Outstanding 312,218 283,818 233,496"
+    }
+  },
+  "restatement": {
+    "found": false,
+    "detail": "No corrigendum or restatement note found in the 32 attached pages. Page 92 checked: FY2017 closing equity carries straight into FY2018. Note 49 (page 153) says the rejected Jet Lite merger has no effect on the statements. CHECK: the balance sheet (page 88) shows a third column at 1 April 2016, which can indicate first-time Ind AS adoption and restated FY2017 comparatives; no attached page confirms this, so it is not recorded as a restatement.",
+    "evidence": {
+      "page": 153,
+      "quote": "“The Scheme” stands revoked, cancelled and shall have no effect on the financial statements of the Company for the year ended 31 March 2018."
+    }
+  }
+}

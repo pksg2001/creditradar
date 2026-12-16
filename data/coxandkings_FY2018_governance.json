@@ -40,10 +40,11 @@
   },
   "restatement": {
     "found": true,
-    "detail": "PAGE NOTE: the corrigendum page has no printed number; 1 is its position in the attached PDF. Corrigendum dated 21.09.2018 corrects the consolidated cash flow statement (foreign exchange translation, repayment of long-term borrowing, non-current borrowings movement) and consolidated retained earnings. The company calls these printing errors with no financial impact on the audited accounts. The originally printed consolidated figures are not in the attached pages, so the size of the change cannot be measured. The saved financials are standalone and not directly affected.",
+    "detail": "PAGE NOTE: the corrigendum page has no printed number; 1 is its position in the attached PDF. Corrigendum dated 21.09.2018 corrects the consolidated cash flow statement (foreign exchange translation, repayment of long-term borrowing, non-current borrowings movement) and consolidated retained earnings. The company calls these printing errors with no financial impact on the audited accounts. The originally printed consolidated figures are not in the attached pages, so the size of the change cannot be measured. The saved financials are standalone and not directly affected. [Kind added from this finding's own description (a corrigendum correcting the published report).]",
     "evidence": {
       "page": 1,
       "quote": "CORRIGENDUM TO THE ANNUAL REPORT OF COX & KINGS LIMITED (THE COMPANY) FOR THE FINANCIAL YEAR -2017-18"
-    }
+    },
+    "kind": "corrigendum"
   }
 }

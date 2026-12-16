@@ -45,9 +45,15 @@ GOVERNANCE_RULES = {
                "balance sheet.",
     },
     "restatement": {
-        "basis": "categorical",
-        "source": "Yes/no: any correction of published figures. No number involved.",
-        "why": "Correcting published figures questions how reliable the numbers are.",
+        "red_kinds": ["corrigendum", "error_correction"],
+        "amber_kinds": ["accounting_policy_change"],
+        "green_kinds": ["business_combination", "regrouping"],
+        "basis": "categorical (accounting standards)",
+        "source": "Ind AS 8 separates correcting prior-period ERRORS from changing accounting "
+                  "policies; Ind AS 103 can REQUIRE restating comparatives after a business "
+                  "combination. Only corrections of published figures question their reliability.",
+        "why": "Correcting published figures questions how reliable the numbers are; a "
+               "restatement required by a merger does not.",
     },
 }
 
@@ -129,10 +135,22 @@ def score_auditor(f: dict) -> dict:
 
 
 def score_restatement(f: dict) -> dict:
-    status = "RED" if f["found"] else "GREEN"
-    return {"status": status, "value": None,
-            "note": f["detail"] or ("correction found" if f["found"] else "none found"),
-            "rule": "RED if published figures were corrected or restated", "evidence": _ev(f)}
+    r = GOVERNANCE_RULES["restatement"]
+    kind = f.get("kind")
+    if not f["found"]:
+        status, note = "GREEN", "none found"
+    elif kind in r["red_kinds"]:
+        status, note = "RED", f"{kind.replace('_', ' ')}: published figures were corrected"
+    elif kind in r["amber_kinds"]:
+        status, note = "AMBER", "accounting policy changed retrospectively"
+    elif kind in r["green_kinds"]:
+        status, note = "GREEN", f"{kind.replace('_', ' ')}: restated as the standards require (noted)"
+    else:
+        status, note = "RED", "restatement found but its kind was not recorded (treated as RED)"
+    return {"status": status, "value": None, "note": note,
+            "rule": "RED: corrigendum or error correction; AMBER: policy change; "
+                    "GREEN: merger restatement or regrouping",
+            "evidence": _ev(f)}
 
 
 def governance_checklist(findings: dict, net_worth: float) -> dict:

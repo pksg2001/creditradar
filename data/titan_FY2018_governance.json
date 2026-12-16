@@ -1,0 +1,49 @@
+{
+  "company": "Titan",
+  "fy": "FY2018",
+  "unit": "INR crore",
+  "pledge": {
+    "pct_of_promoter_shares_pledged": 0.0,
+    "prior_year_pct": 0.0,
+    "detail": "No pledged or encumbered promoter shares. All six promoter rows and the total show 0.00 at both the start and end of the year. Promoter holding 52.91% at year end, 53.06% a year earlier.",
+    "evidence": {
+      "page": 69,
+      "quote": "47,10,07,920 53.06 0.00 46,97,01,920 52.91 0.00 0.15"
+    }
+  },
+  "related_party": {
+    "exposure": 15.0,
+    "detail": "INFERRED, not a printed closing balance. An inter-corporate deposit of 15.00 was placed with Tata Capital Financial Services (group entity) in the year and no redemption is shown, so it is taken as outstanding at 31-Mar-2018. The note's closing-balance table lists no inter-corporate deposits. The 100.00 placed with Tata Housing Development Company in the year is matched by 100.00 redeemed; any balance brought forward from before FY2017 cannot be ruled out. No guarantees: CARO (iv), page 118, says there are no guarantees and security given. Excluded: equity subscriptions in subsidiaries during the year, 297.02 (investment, not lending), and trade items. Standalone basis.",
+    "evidence": {
+      "page": 169,
+      "quote": "Tata Capital Financial Services Group entity 1,500 -"
+    }
+  },
+  "auditor": {
+    "opinion": "unmodified",
+    "emphasis_of_matter": false,
+    "going_concern_doubt": false,
+    "caro_default_reported": false,
+    "detail": "Standalone audit report (B S R & Co. LLP, 10 May 2018), pages 116-119: no qualification, emphasis of matter or going-concern uncertainty. Going concern appears only in standard responsibility wording (page 116). An Other Matters paragraph notes FY2017 was audited by another auditor. CARO (viii), page 119: 'the Company has not defaulted in repayment of loans or borrowings to financial institutions and banks.' Annexure B (internal controls) and the consolidated audit report are not in the attached pages.",
+    "evidence": {
+      "page": 117,
+      "quote": "Our opinion on the standalone Ind AS financial statements is not modified in respect of the above matter."
+    }
+  },
+  "contingent": {
+    "total": 274.42,
+    "detail": "Printed total in Note 28; prior year 300.84. Components: sales tax 27.77, customs duty 0.68, excise duty 192.14, income tax 37.96, others 7.81. DISCREPANCY: the FY2018 components add to 266.36, which is 8.06 below the printed total; the prior-year components do add to 300.84. The higher printed total is used. Capital commitments of 113.67 (Note 29) excluded.",
+    "evidence": {
+      "page": 161,
+      "quote": "Contingent liabilities not provided for - ₹ 27,442 lakhs (Previous year: ₹ 30,084 lakhs) comprising of the following:"
+    }
+  },
+  "restatement": {
+    "found": false,
+    "detail": "No corrigendum, restatement or regrouping note found in the 24 attached pages. Statement of changes in Equity (page 124) checked: the closing balance at 31 March 2017 and opening balance at 1 April 2017 are both 4,223.23, with no restatement line. The full report runs to 251 pages, so a note elsewhere cannot be ruled out.",
+    "evidence": {
+      "page": 124,
+      "quote": "Balance as at 1st April 2017 3 64 13,888 281,573 126,802 1,318 (1,325) 422,323"
+    }
+  }
+}

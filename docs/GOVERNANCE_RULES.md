@@ -66,13 +66,18 @@ Every governance rule in CreditRadar is either **anchored to an Indian regulatio
 
 ### 5. Restated or corrected figures
 
-| Status | Rule |
+| Status | Kind of restatement |
 | --- | --- |
-| RED | Any correction or restatement of published figures (for example a corrigendum) |
+| RED | **Corrigendum** (notice correcting a published report) or **error correction** (prior-period error) |
+| AMBER | **Accounting policy change** applied retrospectively |
+| GREEN (noted) | **Business combination** (comparatives restated for a merger or amalgamation) or **regrouping** (presentation only) |
+| RED | A restatement whose kind was not recorded (cautious default) |
 | GREEN | None found |
 
-- **Basis:** categorical. Correcting published numbers questions their reliability, whatever the size.
-- **Judgement left to the committee:** whether the correction matters (a typo in a note versus changed cash-flow figures).
+- **Basis:** categorical, following accounting standards.
+- **Source:** Ind AS 8 distinguishes correcting prior-period **errors** from changing accounting **policies**; Ind AS 103 can **require** comparatives to be restated after a business combination. Only corrections of published figures question their reliability.
+- **How it is recorded:** Claude records the `kind` and quotes the words that show it; the code applies the table above.
+- **Judgement left to the committee:** whether a correction is material (a typo in a note versus changed cash-flow figures).
 
 ## Evidence rule (applies to all five)
 
@@ -84,6 +89,7 @@ Every finding must include the **printed page number** and a **short exact quote
 | --- | --- | --- |
 | v1 | Pledging RED above 25% of promoter shares; related-party RED above 10% of net worth (AMBER 5%) | First-pass rules of thumb, chosen by the author |
 | v2 | Pledging re-anchored to SEBI's 50% of holding / 20% of total capital levels; related-party RED re-anchored to the Companies Act s.186 scale (60%), AMBER raised to 10%; every rule given a `basis` and `source` | Replace unexplained numbers with regulatory anchors where they exist. Made on principle, not to change any company's result: Cox & Kings is RED under both versions |
+| v3 | Restatements scored by kind: corrigendum or error correction RED; policy change AMBER; merger restatement or regrouping GREEN (noted) | v2 treated every restatement as RED, including restatements that accounting standards require after a merger (Ind AS 103). Separating them follows the standards' own distinction (Ind AS 8 vs Ind AS 103). Cox & Kings' corrigendum remains RED; Asian Paints' amalgamation restatement becomes GREEN |
 
 ## What would change these rules
 
