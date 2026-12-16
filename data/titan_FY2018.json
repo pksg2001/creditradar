@@ -1,0 +1,251 @@
+{
+  "company": "Titan",
+  "fy": "FY2018",
+  "unit": "INR crore",
+  "basis": "standalone",
+  "report_file": "5f792465-titan_FY2018_key.pdf",
+  "current_year": {
+    "cost_of_goods_sold": {
+      "value": 11385.73,
+      "page": 123,
+      "source": "Statement of Profit and Loss",
+      "note": "Materials 10,240.21 + stock-in-trade purchases 2,076.91 + change in inventories (931.39). Excludes excise duty of 34.55."
+    },
+    "current_assets": {
+      "value": 7277.32,
+      "page": 122,
+      "source": "Balance sheet",
+      "note": ""
+    },
+    "current_liabilities": {
+      "value": 4098.48,
+      "page": 122,
+      "source": "Balance sheet",
+      "note": ""
+    },
+    "current_maturities_ltd": {
+      "value": 0.0,
+      "page": 153,
+      "source": "Note 14.3",
+      "note": "No current maturities of long-term debt listed; unclaimed matured debentures and interest of 0.09 not treated as such"
+    },
+    "depreciation": {
+      "value": 109.67,
+      "page": 123,
+      "source": "Statement of Profit and Loss",
+      "note": ""
+    },
+    "finance_costs": {
+      "value": 47.68,
+      "page": 123,
+      "source": "Statement of Profit and Loss",
+      "note": ""
+    },
+    "long_term_borrowings": {
+      "value": 0.0,
+      "page": 122,
+      "source": "Balance sheet",
+      "note": "No non-current borrowings line reported"
+    },
+    "net_profit": {
+      "value": 1162.87,
+      "page": 123,
+      "source": "Statement of Profit and Loss",
+      "note": ""
+    },
+    "operating_cash_flow": {
+      "value": 299.24,
+      "page": 125,
+      "source": "Statement of Cash Flow",
+      "note": "Includes gold on loan movement of (263.23), which Titan classifies as operating"
+    },
+    "ppe_net": {
+      "value": 921.07,
+      "page": 122,
+      "source": "Balance sheet",
+      "note": "Excludes capital work-in-progress of 40.81"
+    },
+    "profit_before_tax": {
+      "value": 1570.72,
+      "page": 123,
+      "source": "Statement of Profit and Loss",
+      "note": "After exceptional items of 91.65"
+    },
+    "retained_earnings": {
+      "value": 1903.09,
+      "page": 124,
+      "source": "Statement of changes in Equity",
+      "note": "Retained earnings column only; general reserve of 3,065.73 is excluded"
+    },
+    "revenue": {
+      "value": 15655.85,
+      "page": 123,
+      "source": "Statement of Profit and Loss",
+      "note": ""
+    },
+    "sga_expense": {
+      "value": 2502.25,
+      "page": 123,
+      "source": "Statement of Profit and Loss",
+      "note": "Employee benefits 762.26 + other expenses 1,739.99"
+    },
+    "short_term_borrowings": {
+      "value": 1603.86,
+      "page": 122,
+      "source": "Balance sheet; Note 14.1",
+      "note": "Gold on loan payable to banks, not a conventional bank borrowing; Titan reports no other current borrowings. Breakdown in Note 14.1, p.152."
+    },
+    "tax_expense": {
+      "value": 407.85,
+      "page": 123,
+      "source": "Statement of Profit and Loss",
+      "note": ""
+    },
+    "total_assets": {
+      "value": 9396.41,
+      "page": 122,
+      "source": "Balance sheet",
+      "note": ""
+    },
+    "total_equity": {
+      "value": 5193.99,
+      "page": 122,
+      "source": "Balance sheet",
+      "note": ""
+    },
+    "total_liabilities": {
+      "value": 4202.42,
+      "page": 122,
+      "source": "Balance sheet",
+      "note": "Non-current 103.94 + current 4,098.48"
+    },
+    "trade_receivables": {
+      "value": 192.99,
+      "page": 122,
+      "source": "Balance sheet",
+      "note": ""
+    }
+  },
+  "prior_year": {
+    "cost_of_goods_sold": {
+      "value": 9288.78,
+      "page": 123,
+      "source": "Statement of Profit and Loss",
+      "note": "Materials 8,449.38 + stock-in-trade purchases 1,127.87 + change in inventories (288.47). Excludes excise duty of 102.35."
+    },
+    "current_assets": {
+      "value": 6691.07,
+      "page": 122,
+      "source": "Balance sheet",
+      "note": ""
+    },
+    "current_liabilities": {
+      "value": 3896.09,
+      "page": 122,
+      "source": "Balance sheet",
+      "note": ""
+    },
+    "current_maturities_ltd": {
+      "value": 0.0,
+      "page": 153,
+      "source": "Note 14.3",
+      "note": "No current maturities of long-term debt listed; unclaimed matured debentures and interest of 0.11 not treated as such"
+    },
+    "depreciation": {
+      "value": 93.23,
+      "page": 123,
+      "source": "Statement of Profit and Loss",
+      "note": ""
+    },
+    "finance_costs": {
+      "value": 37.13,
+      "page": 123,
+      "source": "Statement of Profit and Loss",
+      "note": ""
+    },
+    "long_term_borrowings": {
+      "value": 0.0,
+      "page": 122,
+      "source": "Balance sheet",
+      "note": "No non-current borrowings line reported"
+    },
+    "net_profit": {
+      "value": 761.86,
+      "page": 123,
+      "source": "Statement of Profit and Loss",
+      "note": ""
+    },
+    "operating_cash_flow": {
+      "value": 1768.22,
+      "page": 125,
+      "source": "Statement of Cash Flow",
+      "note": "Includes gold on loan movement of +773.44, which Titan classifies as operating"
+    },
+    "ppe_net": {
+      "value": 687.15,
+      "page": 122,
+      "source": "Balance sheet",
+      "note": "Excludes capital work-in-progress of 140.27"
+    },
+    "profit_before_tax": {
+      "value": 1033.42,
+      "page": 123,
+      "source": "Statement of Profit and Loss",
+      "note": "After exceptional items of 96.37"
+    },
+    "retained_earnings": {
+      "value": 1268.02,
+      "page": 124,
+      "source": "Statement of changes in Equity",
+      "note": "Retained earnings column only; general reserve of 2,815.73 is excluded"
+    },
+    "revenue": {
+      "value": 12998.87,
+      "page": 123,
+      "source": "Statement of Profit and Loss",
+      "note": ""
+    },
+    "sga_expense": {
+      "value": 2412.36,
+      "page": 123,
+      "source": "Statement of Profit and Loss",
+      "note": "Employee benefits 695.54 + other expenses 1,716.82"
+    },
+    "short_term_borrowings": {
+      "value": 1867.09,
+      "page": 122,
+      "source": "Balance sheet; Note 14.1",
+      "note": "Gold on loan payable to banks, not a conventional bank borrowing; Titan reports no other current borrowings. Breakdown in Note 14.1, p.152."
+    },
+    "tax_expense": {
+      "value": 271.56,
+      "page": 123,
+      "source": "Statement of Profit and Loss",
+      "note": ""
+    },
+    "total_assets": {
+      "value": 8317.53,
+      "page": 122,
+      "source": "Balance sheet",
+      "note": ""
+    },
+    "total_equity": {
+      "value": 4312.01,
+      "page": 122,
+      "source": "Balance sheet",
+      "note": ""
+    },
+    "total_liabilities": {
+      "value": 4005.52,
+      "page": 122,
+      "source": "Balance sheet",
+      "note": "Non-current 109.43 + current 3,896.09"
+    },
+    "trade_receivables": {
+      "value": 115.36,
+      "page": 122,
+      "source": "Balance sheet",
+      "note": ""
+    }
+  }
+}
