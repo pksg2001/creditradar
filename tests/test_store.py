@@ -1,6 +1,6 @@
 """Tests for schema.py and store.py: evidence rules and compute_all."""
 import pytest
-from pydantic import ValidationError
+from mcp.server.mcpserver.exceptions import ToolError
 
 import store
 from schema import REQUIRED_FIELDS
@@ -38,14 +38,14 @@ def test_save_and_load_roundtrip():
 def test_figure_without_page_is_rejected():
     cur = year()
     del cur["revenue"]["page"]
-    with pytest.raises(ValidationError):
+    with pytest.raises(ToolError, match="page"):
         save(cur=cur)
 
 
 def test_missing_figure_is_rejected():
     cur = year()
     del cur["finance_costs"]
-    with pytest.raises(ValidationError, match="finance_costs"):
+    with pytest.raises(ToolError, match="finance_costs"):
         save(cur=cur)
 
 
@@ -68,3 +68,20 @@ def test_compute_all_flags_distressed_company():
     reds = r["summary"]["red_flags"]
     assert "debt_to_equity" in reds and "altman_z_double_prime" in reds
     assert "interest_coverage" in reds                             # EBIT 10 / 40 = 0.25
+
+
+@pytest.mark.parametrize("given", ["FY2018", "2018", "FY18", "fy 2018", "2017-18", "2017-2018"])
+def test_financial_year_formats_are_normalised(given):
+    store.save_financials("Test Co", given, "INR crore", "test.pdf", year(), year())
+    assert store.load_financials("Test Co", "FY2018")["fy"] == "FY2018"
+
+
+def test_bad_year_gives_a_readable_error():
+    with pytest.raises(ToolError, match="Save refused") as exc:
+        store.save_financials("Test Co", "last year", "INR crore", "test.pdf", year(), year())
+    assert "fy" in str(exc.value)
+
+
+def test_load_missing_company_says_what_is_saved():
+    with pytest.raises(ToolError, match="No saved data"):
+        store.load_financials("Nobody Ltd", "FY2018")

@@ -1,35 +1,54 @@
-"""CreditRadar MCP server: exposes credit-risk tools to Claude Desktop.
+"""CreditRadar MCP server: exposes credit-risk tools and workflows to Claude Desktop.
 
 Never use print() here: stdout carries the MCP protocol.
 """
+import logging
+from pathlib import Path
+
 from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver.prompts import Prompt
 
 import forensics
+import prompts
 import ratios
 import store
 
+LOG_DIR = Path(__file__).parent / "logs"
+LOG_DIR.mkdir(exist_ok=True)
+logging.basicConfig(filename=LOG_DIR / "creditradar.log", level=logging.INFO,
+                    format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+
 mcp = MCPServer("creditradar")
 
-# Claude reads each function's docstring to decide when to call it.
-TOOLS = (
-    # Evidence layer (store.py): extract once, with page numbers, then analyse
-    store.required_fields,
-    store.save_financials,
-    store.load_financials,
-    store.list_saved,
-    store.compute_all,
-    # Single calculations, for quick what-ifs (ratios.py, forensics.py)
-    ratios.current_ratio,
-    ratios.debt_to_equity,
-    ratios.interest_coverage,
-    ratios.dscr,
-    ratios.cash_flow_quality,
-    ratios.receivable_days,
-    forensics.altman_z_double_prime,
-    forensics.beneish_m_score,
-)
-for tool in TOOLS:
-    mcp.tool()(tool)
+
+# ---------------------------------------------------------------- Tools
+# Functions Claude can call. Claude reads each docstring to decide when to use it.
+
+# Evidence layer (store.py): extract once with page numbers, then analyse.
+mcp.add_tool(store.required_fields)
+mcp.add_tool(store.save_financials)
+mcp.add_tool(store.load_financials)
+mcp.add_tool(store.list_saved)
+mcp.add_tool(store.compute_all)
+
+# Single calculations for quick what-ifs (ratios.py).
+mcp.add_tool(ratios.current_ratio)
+mcp.add_tool(ratios.debt_to_equity)
+mcp.add_tool(ratios.interest_coverage)
+mcp.add_tool(ratios.dscr)
+mcp.add_tool(ratios.cash_flow_quality)
+mcp.add_tool(ratios.receivable_days)
+
+# Forensic scores (forensics.py).
+mcp.add_tool(forensics.altman_z_double_prime)
+mcp.add_tool(forensics.beneish_m_score)
+
+
+# ---------------------------------------------------------------- Prompts
+# Ready-made workflows the user starts with one click in Claude Desktop (prompts.py).
+
+mcp.add_prompt(Prompt.from_function(prompts.extract_financials))
+
 
 if __name__ == "__main__":
     mcp.run()

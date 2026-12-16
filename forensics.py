@@ -3,7 +3,7 @@
 Both return their parts, not just the final score, so Claude (and you)
 can explain WHICH component drove the result.
 """
-from typing import TypedDict
+from typing_extensions import TypedDict  # works on all Python versions pydantic supports
 
 # ---------------------------------------------------------------- Altman Z''
 

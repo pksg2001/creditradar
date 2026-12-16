@@ -1,18 +1,32 @@
 """Save, load and analyse extracted company data (data/<company>_<FY>.json)."""
 import json
+import logging
 import re
 from pathlib import Path
+
+from mcp.server.mcpserver.exceptions import ToolError
+from pydantic import ValidationError
 
 import forensics
 import ratios
 from schema import REQUIRED_FIELDS, CompanyData, Figure
 
 DATA_DIR = Path(__file__).parent / "data"
+log = logging.getLogger("creditradar")
 
 
 def _path(company: str, fy: str) -> Path:
     slug = re.sub(r"[^a-z0-9]+", "", company.lower())
-    return DATA_DIR / f"{slug}_{fy}.json"
+    return DATA_DIR / f"{slug}_{CompanyData.normalise_fy(fy)}.json"
+
+
+def _explain(err: ValidationError) -> str:
+    """Turn pydantic's error into one plain line per problem, e.g. 'fy: must look like FY2018'."""
+    lines = []
+    for e in err.errors():
+        where = ".".join(str(x) for x in e["loc"])
+        lines.append(f"- {where}: {e['msg']} (got {e.get('input')!r})"[:300])
+    return "Save refused. Fix these and call save_financials again:\n" + "\n".join(lines)
 
 
 def required_fields() -> dict:
@@ -28,12 +42,21 @@ def save_financials(company: str, fy: str, unit: str, report_file: str,
     the page number printed on the report, and its source (statement or note).
     Both years come from the same report (current year and comparative prior year).
     Rejects the save if any required figure or page is missing."""
-    data = CompanyData(company=company, fy=fy, unit=unit, basis=basis,
-                       report_file=report_file, current_year=current_year,
-                       prior_year=prior_year)
-    DATA_DIR.mkdir(exist_ok=True)
-    path = _path(company, fy)
-    path.write_text(data.model_dump_json(indent=2))
+    log.info("save_financials called: %s %s", company, fy)
+    try:
+        data = CompanyData(company=company, fy=fy, unit=unit, basis=basis,
+                           report_file=report_file, current_year=current_year,
+                           prior_year=prior_year)
+        DATA_DIR.mkdir(exist_ok=True)
+        path = _path(company, fy)
+        path.write_text(data.model_dump_json(indent=2))
+    except ValidationError as err:
+        log.warning("save_financials refused for %s %s: %s", company, fy, err)
+        raise ToolError(_explain(err)) from err
+    except Exception:
+        log.exception("save_financials failed for %s %s", company, fy)
+        raise
+    log.info("saved %s", path.name)
     return {"saved": str(path.name), "figures": 2 * len(REQUIRED_FIELDS)}
 
 
@@ -41,7 +64,8 @@ def load_financials(company: str, fy: str) -> dict:
     """Load previously saved figures for a company and financial year."""
     path = _path(company, fy)
     if not path.exists():
-        raise FileNotFoundError(f"No saved data for {company} {fy}. Run save_financials first.")
+        raise ToolError(f"No saved data for {company} {fy}. Saved so far: {list_saved()}. "
+                        "Run save_financials first.")
     return json.loads(path.read_text())
 
 

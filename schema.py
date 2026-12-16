@@ -3,6 +3,8 @@
 Every figure is a Figure: a value PLUS the page it came from. A figure without
 a page is rejected, which is what makes every number in a credit memo checkable.
 """
+import re
+
 from pydantic import BaseModel, Field, field_validator
 
 # The figures needed for one year. Each maps to a line in the annual report.
@@ -49,6 +51,20 @@ class CompanyData(BaseModel):
     report_file: str
     current_year: dict[str, Figure]
     prior_year: dict[str, Figure]
+
+    @field_validator("fy", mode="before")
+    @classmethod
+    def normalise_fy(cls, fy: str) -> str:
+        """Accept '2018', 'FY18', 'FY 2018', '2017-18' or '2017-2018' and store 'FY2018'.
+        An Indian financial year is named after the year in which it ends."""
+        text = str(fy).upper().replace(" ", "")
+        if m := re.fullmatch(r"(?:FY)?(\d{4})[-/](\d{2}|\d{4})", text):   # 2017-18
+            return f"FY{int(m.group(1)) + 1}"
+        if m := re.fullmatch(r"(?:FY)?(\d{4})", text):                     # 2018, FY2018
+            return f"FY{m.group(1)}"
+        if m := re.fullmatch(r"FY(\d{2})", text):                          # FY18
+            return f"FY20{m.group(1)}"
+        return text                       # anything else fails the pattern check below
 
     @field_validator("current_year", "prior_year")
     @classmethod

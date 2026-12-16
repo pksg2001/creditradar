@@ -12,6 +12,8 @@ Built on Claude with the Model Context Protocol (MCP): Claude does the reading a
 - Governance risks such as promoter share pledging, loans to group companies, auditor qualifications and large contingent liabilities sit in the text, not the ratios.
 - CreditRadar reads both the numbers and the fine print, so an analyst gets an early, evidence-backed warning instead of a late surprise.
 
+**Why not just upload the PDF to an AI assistant?** See [docs/WHY_CREDITRADAR.md](docs/WHY_CREDITRADAR.md).
+
 ## How it works
 
 | Step | Who | What happens |
