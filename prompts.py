@@ -34,3 +34,41 @@ The {company} annual report for {fy} is attached. Use the creditradar tools.
    RED, and the page each key number came from. Do not judge yet whether a
    RED flag is real; that is the committee's job.
 """
+
+def extract_governance(company: str, fy: str) -> str:
+    """Analyst step 2: read the report's notes and auditor's report, record the five
+    governance findings with quotes, and rerun every CreditRadar check."""
+    return f"""You are the Analyst for CreditRadar, an AI credit committee.
+The {company} annual report for {fy} is attached; its financial figures are already
+saved. Now read the TEXT of the report for governance warning signs.
+Use the creditradar tools.
+
+Rules:
+- Use ONLY the attached report. Do not search the web or load other companies.
+- Every finding needs evidence: the page number PRINTED on the report page and a
+  short EXACT quote (one sentence or table row) from that page.
+- If you cannot find something, say so in "detail" and quote the page you checked.
+- Amounts in INR crore, the same unit as the saved financials.
+- Read creditradar://thresholds if you need to know how findings are scored.
+
+Record these five findings:
+1. pledge: % of promoter shares pledged or encumbered at year end, the prior
+   year % if shown, and the promoter group's holding as % of total share capital
+   (promoter_holding_pct) (promoter shareholding table / MGT-9). If only individual
+   promoters' pledge % are shown, weight them by shares held and explain in detail.
+2. related_party: total loans, advances and guarantees given to related parties
+   (group companies, promoters, KMP) outstanding at year end (related-party note).
+   Count money lent or guaranteed, not ordinary sales or purchases.
+3. auditor: opinion (unmodified / qualified / adverse / disclaimer), whether there is
+   an emphasis of matter, any going-concern doubt, and whether CARO reports a default
+   on loans or interest (independent auditor's report and CARO annexure).
+4. contingent: total contingent liabilities not provided for (contingent liabilities note).
+5. restatement: whether any published figures were corrected or restated
+   (corrigendum, restatement note). If none, set found = false.
+
+Then:
+- Call save_governance with company "{company}" and fy "{fy}". If refused, read the
+  error, fix it and try again.
+- Call compute_all and list every RED and AMBER governance finding with its quote.
+- Do not decide yet whether to lend; that is the committee's job.
+"""

@@ -8,8 +8,9 @@ from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import ValidationError
 
 import forensics
+import governance
 import ratios
-from schema import REQUIRED_FIELDS, CompanyData, Figure
+from schema import REQUIRED_FIELDS, CompanyData, Figure, GovernanceData, normalise_fy
 
 DATA_DIR = Path(__file__).parent / "data"
 log = logging.getLogger("creditradar")
@@ -17,7 +18,7 @@ log = logging.getLogger("creditradar")
 
 def _path(company: str, fy: str) -> Path:
     slug = re.sub(r"[^a-z0-9]+", "", company.lower())
-    return DATA_DIR / f"{slug}_{CompanyData.normalise_fy(fy)}.json"
+    return DATA_DIR / f"{slug}_{normalise_fy(fy)}.json"
 
 
 def _explain(err: ValidationError) -> str:
@@ -70,8 +71,52 @@ def load_financials(company: str, fy: str) -> dict:
 
 
 def list_saved() -> list[str]:
-    """List companies and years that already have saved data."""
-    return sorted(p.stem for p in DATA_DIR.glob("*.json"))
+    """List companies and years with saved data, and whether governance is done."""
+    out = []
+    for p in sorted(DATA_DIR.glob("*.json")):
+        if p.stem.endswith("_governance"):
+            continue
+        has_gov = (DATA_DIR / f"{p.stem}_governance.json").exists()
+        out.append(p.stem + ("" if has_gov else "  (governance not yet extracted)"))
+    return out
+
+
+def _gov_path(company: str, fy: str) -> Path:
+    return _path(company, fy).with_name(_path(company, fy).stem + "_governance.json")
+
+
+def save_governance(company: str, fy: str, unit: str, pledge: dict, related_party: dict,
+                    auditor: dict, contingent: dict, restatement: dict) -> dict:
+    """Save the five governance findings read from an annual report's text.
+    Every finding needs evidence: the PRINTED page number and a short exact quote.
+      pledge:        pct_of_promoter_shares_pledged, prior_year_pct, detail, evidence
+      related_party: exposure (loans/advances/guarantees to related parties, same unit
+                     as the financials), detail, evidence
+      auditor:       opinion (unmodified/qualified/adverse/disclaimer), emphasis_of_matter,
+                     going_concern_doubt, caro_default_reported, detail, evidence
+      contingent:    total, detail, evidence
+      restatement:   found, detail, evidence (only if found)
+    Save the financials first (save_financials): governance is scored against net worth."""
+    log.info("save_governance called: %s %s", company, fy)
+    try:
+        data = GovernanceData(company=company, fy=fy, unit=unit, pledge=pledge,
+                              related_party=related_party, auditor=auditor,
+                              contingent=contingent, restatement=restatement)
+        path = _gov_path(company, fy)
+        path.write_text(data.model_dump_json(indent=2))
+    except ValidationError as err:
+        log.warning("save_governance refused for %s %s: %s", company, fy, err)
+        raise ToolError(_explain(err).replace("save_financials", "save_governance")) from err
+    log.info("saved %s", path.name)
+    return {"saved": path.name, "findings": 5}
+
+
+def load_governance(company: str, fy: str) -> dict:
+    """Load previously saved governance findings for a company and financial year."""
+    path = _gov_path(company, fy)
+    if not path.exists():
+        raise ToolError(f"No governance findings for {company} {fy}. Run save_governance first.")
+    return json.loads(path.read_text())
 
 
 def _evidence(year: dict, *fields: str) -> dict:
@@ -126,7 +171,8 @@ def _beneish_inputs(y: dict) -> dict:
 
 def compute_all(company: str, fy: str) -> dict:
     """Run EVERY CreditRadar calculation on saved data in one call: 5 ratios and
-    Altman Z'' for both years, receivable-days trend, and the Beneish M-score.
+    Altman Z'' for both years, receivable-days trend, the Beneish M-score, and the
+    five governance checks (if governance findings have been saved).
     Each result lists the report pages its inputs came from ('evidence').
     Use this instead of calling the individual ratio tools for a saved company."""
     d = load_financials(company, fy)
@@ -141,10 +187,20 @@ def compute_all(company: str, fy: str) -> dict:
     current["receivable_days"] = rd
     all_results = {**current, "beneish_m_score": beneish}
     reds = sorted(k for k, r in all_results.items() if r["status"] == "RED")
+
+    gov_path = _gov_path(company, fy)
+    if gov_path.exists():
+        gov = governance.governance_checklist(json.loads(gov_path.read_text()),
+                                              net_worth=cur["total_equity"]["value"])
+        reds += [f"governance.{k}" for k in gov["red_flags"]]
+    else:
+        gov = {"note": "Governance not yet extracted. Run the extract_governance prompt."}
+
     return {
         "company": d["company"], "fy": d["fy"], "unit": d["unit"], "basis": d["basis"],
         "current_year": current,
         "prior_year": prior,
         "beneish_m_score": beneish,
+        "governance": gov,
         "summary": {"red_flags": reds, "red_count": len(reds)},
     }

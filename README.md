@@ -14,6 +14,8 @@ Built on Claude with the Model Context Protocol (MCP): Claude does the reading a
 
 **Why not just upload the PDF to an AI assistant?** See [docs/WHY_CREDITRADAR.md](docs/WHY_CREDITRADAR.md).
 
+**How were the governance thresholds chosen?** See [docs/GOVERNANCE_RULES.md](docs/GOVERNANCE_RULES.md).
+
 ## How it works
 
 | Step | Who | What happens |

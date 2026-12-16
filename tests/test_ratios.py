@@ -55,3 +55,9 @@ def test_receivable_days_trend():
     assert r["status"] == "RED"
     r = ratios.receivable_days(110, 365, prior_receivable_days=100)     # +10%
     assert r["status"] == "GREEN"
+
+
+def test_receivable_days_small_base_is_not_red():
+    # Titan-style cash business: 3.0 -> 4.5 days is +50% but only +1.5 days
+    r = ratios.receivable_days(4.5, 365, prior_receivable_days=3.0)
+    assert r["status"] == "GREEN"

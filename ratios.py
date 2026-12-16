@@ -14,7 +14,7 @@ THRESHOLDS = {
     "interest_coverage": {"red_below": 1.5, "green_from": 3.0},
     "dscr":              {"red_below": 1.0, "green_from": 1.25},
     "cash_flow_quality": {"red_below": 0.0, "green_from": 0.7},
-    "receivable_days":   {"red_rise_pct": 20.0},
+    "receivable_days":   {"red_rise_pct": 20.0, "red_rise_days": 10.0},
 }
 
 
@@ -120,17 +120,20 @@ def receivable_days(trade_receivables: float, revenue: float,
     """Collection period: trade receivables / revenue * 365.
 
     The level depends on the industry, so the status looks at the trend:
-    RED if receivable days rose more than 20% versus the prior year
-    (customers paying slower, or revenue booked before cash comes in).
-    Without a prior-year value the status is AMBER (not yet judged).
+    RED if receivable days rose more than 20% AND more than 10 days versus the
+    prior year (customers paying slower, or revenue booked before cash comes in).
+    The 10-day floor stops tiny bases (e.g. 3 -> 4.5 days in a cash business)
+    from triggering. Without a prior-year value the status is AMBER (not yet judged).
     """
     t = THRESHOLDS["receivable_days"]
-    rule = f"RED if up more than {t['red_rise_pct']}% year on year"
+    rule = f"RED if up more than {t['red_rise_pct']}% and more than {t['red_rise_days']} days year on year"
     if revenue <= 0:
         return _result(None, "AMBER", rule, "No revenue reported.")
     value = trade_receivables / revenue * days
     if prior_receivable_days is None or prior_receivable_days <= 0:
         return _result(value, "AMBER", rule, "Give prior-year receivable days to judge the trend.")
     change = (value - prior_receivable_days) / prior_receivable_days * 100
-    status = "RED" if change > t["red_rise_pct"] else "GREEN"
-    return _result(value, status, rule, f"Change vs prior year: {change:+.1f}%")
+    change_days = value - prior_receivable_days
+    status = "RED" if change > t["red_rise_pct"] and change_days > t["red_rise_days"] else "GREEN"
+    return _result(value, status, rule,
+                   f"Change vs prior year: {change:+.1f}% ({change_days:+.1f} days)")

@@ -1,0 +1,49 @@
+{
+  "company": "Cox and kings",
+  "fy": "FY2018",
+  "unit": "INR crore",
+  "pledge": {
+    "pct_of_promoter_shares_pledged": 62.62,
+    "prior_year_pct": 46.47,
+    "detail": "Calculated, not printed: each promoter's pledged % weighted by shares held. 5,45,54,941 of 8,71,15,131 promoter shares at 31-Mar-2018 (62.62%); 4,20,66,272 of 9,05,15,131 at 1-Apr-2017 (46.47%). Year-end pledges: Sneh Sadan 97.1%, Liz Traders 81.34%, Urrshila Kerkar 98.56%, Ajay Ajit Peter Kerkar 96.62%, Elisabeth Kerkar 100%. Assumes each % is of that holder's own shares. The table's TOTAL row prints 0 for pledged %, which contradicts the rows above it. Blank/dash entries treated as nil.",
+    "evidence": {
+      "page": 54,
+      "quote": "3,30,38,368 18.71 64.85 3,30,38,368 18.71 97.1 0"
+    }
+  },
+  "related_party": {
+    "exposure": 3113.02,
+    "detail": "Loans & advances 1,425.33 + corporate guarantees issued 1,687.69 = 3,113.02, all to subsidiaries. Prior year 1,651.24 + 1,572.86 = 3,224.10. Second row relied on: 'Loan & Advances 2018 142,533 - - - 142,533' (lakhs, same page). Excluded as trade items: related-party advances to vendors 167.77 and trade receivables 468.35. Standalone basis.",
+    "evidence": {
+      "page": 137,
+      "quote": "Corporate Guarantees issued 2018 168,769 - - - 168,769"
+    }
+  },
+  "auditor": {
+    "opinion": "unmodified",
+    "emphasis_of_matter": false,
+    "going_concern_doubt": false,
+    "caro_default_reported": false,
+    "detail": "Standalone audit report (DTS & Associates, 28 May 2018), pages 96-99: true and fair opinion with no qualification, emphasis of matter or going-concern paragraph. An Other Matter paragraph notes the prior year was audited by predecessor auditors. CARO clause 8 (page 99) reports no delay in repaying banks, financial institutions or debenture holders. CARO 7(a) notes a few instances of delay in Service Tax and Advance Income Tax. Annexure B (internal controls) and the consolidated audit report are not in the attached pages.",
+    "evidence": {
+      "page": 99,
+      "quote": "the Company has not delayed in repayment of loans to financial institution, bank or dues to debenture holders of the company."
+    }
+  },
+  "contingent": {
+    "total": 1941.37,
+    "detail": "Note 27 total, prior year 1,792.22. Corporate guarantees for wholly owned subsidiaries 1,687.69; bank guarantees 70.72; disputed income tax 22.89; disputed service tax 130.40; claims not acknowledged as debts 29.67. The 1,687.69 of guarantees is also counted in related_party, so the two findings must not be added. Claims exclude court matters whose amount cannot be ascertained.",
+    "evidence": {
+      "page": 132,
+      "quote": "Total 194,137 179,222"
+    }
+  },
+  "restatement": {
+    "found": true,
+    "detail": "PAGE NOTE: the corrigendum page has no printed number; 1 is its position in the attached PDF. Corrigendum dated 21.09.2018 corrects the consolidated cash flow statement (foreign exchange translation, repayment of long-term borrowing, non-current borrowings movement) and consolidated retained earnings. The company calls these printing errors with no financial impact on the audited accounts. The originally printed consolidated figures are not in the attached pages, so the size of the change cannot be measured. The saved financials are standalone and not directly affected.",
+    "evidence": {
+      "page": 1,
+      "quote": "CORRIGENDUM TO THE ANNUAL REPORT OF COX & KINGS LIMITED (THE COMPANY) FOR THE FINANCIAL YEAR -2017-18"
+    }
+  }
+}

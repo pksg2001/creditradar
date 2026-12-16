@@ -7,10 +7,12 @@ from pathlib import Path
 
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.prompts import Prompt
+from mcp.server.mcpserver.resources import FunctionResource
 
 import forensics
 import prompts
 import ratios
+import resources
 import store
 
 LOG_DIR = Path(__file__).parent / "logs"
@@ -30,6 +32,8 @@ mcp.add_tool(store.save_financials)
 mcp.add_tool(store.load_financials)
 mcp.add_tool(store.list_saved)
 mcp.add_tool(store.compute_all)
+mcp.add_tool(store.save_governance)
+mcp.add_tool(store.load_governance)
 
 # Single calculations for quick what-ifs (ratios.py).
 mcp.add_tool(ratios.current_ratio)
@@ -48,6 +52,18 @@ mcp.add_tool(forensics.beneish_m_score)
 # Ready-made workflows the user starts with one click in Claude Desktop (prompts.py).
 
 mcp.add_prompt(Prompt.from_function(prompts.extract_financials))
+mcp.add_prompt(Prompt.from_function(prompts.extract_governance))
+
+
+# ---------------------------------------------------------------- Resources
+# Documents Claude can read to explain or justify a judgement (resources.py).
+
+mcp.add_resource(FunctionResource(uri="creditradar://thresholds", name="thresholds",
+                                  description=resources.thresholds.__doc__,
+                                  mime_type="text/markdown", fn=resources.thresholds))
+mcp.add_resource(FunctionResource(uri="creditradar://method", name="method",
+                                  description=resources.method.__doc__,
+                                  mime_type="text/markdown", fn=resources.method))
 
 
 if __name__ == "__main__":
