@@ -1,0 +1,251 @@
+{
+  "company": "Asian Paints",
+  "fy": "FY2018",
+  "unit": "INR crore",
+  "basis": "standalone",
+  "report_file": "asianpaints_FY2018_key.pdf",
+  "current_year": {
+    "cost_of_goods_sold": {
+      "value": 7996.85,
+      "page": 151,
+      "source": "Statement of Profit and Loss",
+      "note": "7,100.16 materials + 742.57 purchases + 154.12 change in inventories. Excise duty 391.69 excluded."
+    },
+    "current_assets": {
+      "value": 5501.09,
+      "page": 150,
+      "source": "Balance Sheet",
+      "note": "Includes assets held for sale 0.92"
+    },
+    "current_liabilities": {
+      "value": 3398.96,
+      "page": 150,
+      "source": "Balance Sheet",
+      "note": ""
+    },
+    "current_maturities_ltd": {
+      "value": 1.42,
+      "page": 183,
+      "source": "Note 16 Other financial liabilities",
+      "note": ""
+    },
+    "depreciation": {
+      "value": 311.11,
+      "page": 151,
+      "source": "Statement of Profit and Loss",
+      "note": ""
+    },
+    "finance_costs": {
+      "value": 21.06,
+      "page": 151,
+      "source": "Statement of Profit and Loss",
+      "note": ""
+    },
+    "long_term_borrowings": {
+      "value": 9.87,
+      "page": 150,
+      "source": "Balance Sheet",
+      "note": "Detail in Note 15, page 183"
+    },
+    "net_profit": {
+      "value": 1894.8,
+      "page": 151,
+      "source": "Statement of Profit and Loss",
+      "note": ""
+    },
+    "operating_cash_flow": {
+      "value": 2136.09,
+      "page": 154,
+      "source": "Cash Flow Statement",
+      "note": ""
+    },
+    "ppe_net": {
+      "value": 2477.44,
+      "page": 150,
+      "source": "Balance Sheet",
+      "note": "Excludes capital work-in-progress 1,391.84"
+    },
+    "profit_before_tax": {
+      "value": 2865.83,
+      "page": 151,
+      "source": "Statement of Profit and Loss",
+      "note": ""
+    },
+    "retained_earnings": {
+      "value": 7554.65,
+      "page": 153,
+      "source": "Statement of Changes in Equity",
+      "note": "Includes general reserve: 3,387.91 retained earnings + 4,166.74 general reserve"
+    },
+    "revenue": {
+      "value": 14559.55,
+      "page": 151,
+      "source": "Statement of Profit and Loss",
+      "note": "14,316.13 products + 13.04 services + 230.38 other operating revenues. Gross of excise duty 391.69 (Q1 only, pre-GST); net of excise 14,167.86. Excludes other income 277.50."
+    },
+    "sga_expense": {
+      "value": 3250.51,
+      "page": 151,
+      "source": "Statement of Profit and Loss",
+      "note": "791.08 employee benefits + 2,459.43 other expenses"
+    },
+    "short_term_borrowings": {
+      "value": 0.0,
+      "page": 150,
+      "source": "Balance Sheet",
+      "note": "Reported as nil; Note 15, page 183"
+    },
+    "tax_expense": {
+      "value": 971.03,
+      "page": 151,
+      "source": "Statement of Profit and Loss",
+      "note": "968.87 current - 0.41 earlier years + 2.57 deferred"
+    },
+    "total_assets": {
+      "value": 11587.93,
+      "page": 150,
+      "source": "Balance Sheet",
+      "note": ""
+    },
+    "total_equity": {
+      "value": 7798.16,
+      "page": 150,
+      "source": "Balance Sheet",
+      "note": ""
+    },
+    "total_liabilities": {
+      "value": 3789.77,
+      "page": 150,
+      "source": "Balance Sheet",
+      "note": "390.81 non-current + 3,398.96 current"
+    },
+    "trade_receivables": {
+      "value": 1138.2,
+      "page": 150,
+      "source": "Balance Sheet",
+      "note": ""
+    }
+  },
+  "prior_year": {
+    "cost_of_goods_sold": {
+      "value": 6868.4,
+      "page": 151,
+      "source": "Statement of Profit and Loss",
+      "note": "6,737.45 materials + 646.53 purchases - 515.58 change in inventories. Excise duty 1,713.32 excluded."
+    },
+    "current_assets": {
+      "value": 5430.2,
+      "page": 150,
+      "source": "Balance Sheet",
+      "note": "Includes assets held for sale 0.57"
+    },
+    "current_liabilities": {
+      "value": 2875.93,
+      "page": 150,
+      "source": "Balance Sheet",
+      "note": ""
+    },
+    "current_maturities_ltd": {
+      "value": 1.98,
+      "page": 183,
+      "source": "Note 16 Other financial liabilities",
+      "note": ""
+    },
+    "depreciation": {
+      "value": 295.43,
+      "page": 151,
+      "source": "Statement of Profit and Loss",
+      "note": ""
+    },
+    "finance_costs": {
+      "value": 18.86,
+      "page": 151,
+      "source": "Statement of Profit and Loss",
+      "note": ""
+    },
+    "long_term_borrowings": {
+      "value": 10.38,
+      "page": 150,
+      "source": "Balance Sheet",
+      "note": "Detail in Note 15, page 183"
+    },
+    "net_profit": {
+      "value": 1801.72,
+      "page": 151,
+      "source": "Statement of Profit and Loss",
+      "note": ""
+    },
+    "operating_cash_flow": {
+      "value": 1420.04,
+      "page": 154,
+      "source": "Cash Flow Statement",
+      "note": ""
+    },
+    "ppe_net": {
+      "value": 2512.01,
+      "page": 150,
+      "source": "Balance Sheet",
+      "note": "Excludes capital work-in-progress 219.76"
+    },
+    "profit_before_tax": {
+      "value": 2656.72,
+      "page": 151,
+      "source": "Statement of Profit and Loss",
+      "note": ""
+    },
+    "retained_earnings": {
+      "value": 6839.27,
+      "page": 152,
+      "source": "Statement of Changes in Equity",
+      "note": "Includes general reserve: 2,672.53 retained earnings + 4,166.74 general reserve"
+    },
+    "revenue": {
+      "value": 14360.43,
+      "page": 151,
+      "source": "Statement of Profit and Loss",
+      "note": "14,154.54 products + 7.59 services + 198.30 other operating revenues. Gross of excise duty 1,713.32 (full year); net of excise 12,647.11. Excludes other income 300.17."
+    },
+    "sga_expense": {
+      "value": 3107.87,
+      "page": 151,
+      "source": "Statement of Profit and Loss",
+      "note": "742.83 employee benefits + 2,365.04 other expenses"
+    },
+    "short_term_borrowings": {
+      "value": 26.84,
+      "page": 150,
+      "source": "Balance Sheet",
+      "note": "Bank overdraft; Note 15, page 183"
+    },
+    "tax_expense": {
+      "value": 855.0,
+      "page": 151,
+      "source": "Statement of Profit and Loss",
+      "note": "817.27 current - 3.60 earlier years + 41.33 deferred"
+    },
+    "total_assets": {
+      "value": 10358.03,
+      "page": 150,
+      "source": "Balance Sheet",
+      "note": ""
+    },
+    "total_equity": {
+      "value": 7094.75,
+      "page": 150,
+      "source": "Balance Sheet",
+      "note": ""
+    },
+    "total_liabilities": {
+      "value": 3263.28,
+      "page": 150,
+      "source": "Balance Sheet",
+      "note": "387.35 non-current + 2,875.93 current"
+    },
+    "trade_receivables": {
+      "value": 994.63,
+      "page": 150,
+      "source": "Balance Sheet",
+      "note": ""
+    }
+  }
+}
