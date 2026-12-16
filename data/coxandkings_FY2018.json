@@ -1,0 +1,251 @@
+{
+  "company": "Cox and Kings",
+  "fy": "FY2018",
+  "unit": "INR crore",
+  "basis": "standalone",
+  "report_file": "coxkings_FY2018_key.pdf",
+  "current_year": {
+    "cost_of_goods_sold": {
+      "value": 1889.04,
+      "page": 103,
+      "source": "Statement of Profit and Loss",
+      "note": "'Cost of Tours' used as the cost of goods sold equivalent; a tour operator reports no materials consumed or purchases lines."
+    },
+    "current_assets": {
+      "value": 4910.47,
+      "page": 102,
+      "source": "Balance sheet",
+      "note": ""
+    },
+    "current_liabilities": {
+      "value": 2113.08,
+      "page": 102,
+      "source": "Balance sheet",
+      "note": ""
+    },
+    "current_maturities_ltd": {
+      "value": 75.39,
+      "page": 126,
+      "source": "Note 17 Other Financial Liabilities",
+      "note": "Agrees to Note 13 on page 124. Interest accrued 8.30 excluded."
+    },
+    "depreciation": {
+      "value": 30.9,
+      "page": 103,
+      "source": "Statement of Profit and Loss (Note 1)",
+      "note": "Depreciation and amortisation."
+    },
+    "finance_costs": {
+      "value": 105.02,
+      "page": 103,
+      "source": "Statement of Profit and Loss (Note 23)",
+      "note": "Gross; interest income not netted."
+    },
+    "long_term_borrowings": {
+      "value": 292.17,
+      "page": 102,
+      "source": "Balance sheet (Note 13)",
+      "note": ""
+    },
+    "net_profit": {
+      "value": 176.05,
+      "page": 103,
+      "source": "Statement of Profit and Loss",
+      "note": "Profit for the year, before other comprehensive income."
+    },
+    "operating_cash_flow": {
+      "value": -637.2,
+      "page": 104,
+      "source": "Cash Flow Statement",
+      "note": "Negative, after income taxes paid of 155.53."
+    },
+    "ppe_net": {
+      "value": 36.19,
+      "page": 102,
+      "source": "Balance sheet (Note 1)",
+      "note": "Excludes capital work-in-progress 8.38 and intangibles."
+    },
+    "profit_before_tax": {
+      "value": 280.01,
+      "page": 103,
+      "source": "Statement of Profit and Loss",
+      "note": ""
+    },
+    "retained_earnings": {
+      "value": 971.59,
+      "page": 106,
+      "source": "Statement of Changes in Equity",
+      "note": "Retained earnings 913.44 + general reserve 58.15. Debenture redemption reserve 37.90 excluded."
+    },
+    "revenue": {
+      "value": 2622.74,
+      "page": 103,
+      "source": "Statement of Profit and Loss (Note 19)",
+      "note": "VERIFY: no excise line is shown on the face of the P&L, so nothing deducted; Note 19 (revenue breakdown) is not in the attached pages, so nil excise cannot be confirmed. Other income (119.19) excluded."
+    },
+    "sga_expense": {
+      "value": 436.96,
+      "page": 103,
+      "source": "Statement of Profit and Loss (Notes 21 and 24)",
+      "note": "Employee benefits 184.83 + other expenses 252.13."
+    },
+    "short_term_borrowings": {
+      "value": 1621.1,
+      "page": 102,
+      "source": "Balance sheet (Note 15)",
+      "note": "Excludes current maturities of long-term debt, recorded separately."
+    },
+    "tax_expense": {
+      "value": 103.96,
+      "page": 103,
+      "source": "Statement of Profit and Loss",
+      "note": "Current 96.82 + deferred 0.44 + prior years 6.70."
+    },
+    "total_assets": {
+      "value": 5433.2,
+      "page": 102,
+      "source": "Balance sheet",
+      "note": ""
+    },
+    "total_equity": {
+      "value": 3010.42,
+      "page": 102,
+      "source": "Balance sheet",
+      "note": ""
+    },
+    "total_liabilities": {
+      "value": 2422.78,
+      "page": 102,
+      "source": "Balance sheet",
+      "note": "Non-current 309.70 + current 2113.08; sum calculated, not printed."
+    },
+    "trade_receivables": {
+      "value": 1788.5,
+      "page": 102,
+      "source": "Balance sheet (Note 6)",
+      "note": ""
+    }
+  },
+  "prior_year": {
+    "cost_of_goods_sold": {
+      "value": 2464.73,
+      "page": 103,
+      "source": "Statement of Profit and Loss",
+      "note": "'Cost of Tours' used as the cost of goods sold equivalent; a tour operator reports no materials consumed or purchases lines."
+    },
+    "current_assets": {
+      "value": 4037.15,
+      "page": 102,
+      "source": "Balance sheet",
+      "note": ""
+    },
+    "current_liabilities": {
+      "value": 1225.6,
+      "page": 102,
+      "source": "Balance sheet",
+      "note": ""
+    },
+    "current_maturities_ltd": {
+      "value": 11.23,
+      "page": 126,
+      "source": "Note 17 Other Financial Liabilities",
+      "note": "Agrees to Note 13 on page 124. Interest accrued 12.41 excluded."
+    },
+    "depreciation": {
+      "value": 25.05,
+      "page": 103,
+      "source": "Statement of Profit and Loss (Note 1)",
+      "note": "Depreciation and amortisation."
+    },
+    "finance_costs": {
+      "value": 64.94,
+      "page": 103,
+      "source": "Statement of Profit and Loss (Note 23)",
+      "note": "Gross; interest income not netted."
+    },
+    "long_term_borrowings": {
+      "value": 407.87,
+      "page": 102,
+      "source": "Balance sheet (Note 13)",
+      "note": ""
+    },
+    "net_profit": {
+      "value": 181.34,
+      "page": 103,
+      "source": "Statement of Profit and Loss",
+      "note": "Profit for the year, before other comprehensive income."
+    },
+    "operating_cash_flow": {
+      "value": -134.43,
+      "page": 104,
+      "source": "Cash Flow Statement",
+      "note": "Negative, after income taxes paid of 79.97."
+    },
+    "ppe_net": {
+      "value": 32.0,
+      "page": 102,
+      "source": "Balance sheet (Note 1)",
+      "note": "Excludes capital work-in-progress 12.15 and intangibles."
+    },
+    "profit_before_tax": {
+      "value": 277.18,
+      "page": 103,
+      "source": "Statement of Profit and Loss",
+      "note": ""
+    },
+    "retained_earnings": {
+      "value": 831.41,
+      "page": 106,
+      "source": "Statement of Changes in Equity",
+      "note": "Retained earnings 758.79 + general reserve 72.62. Debenture redemption reserve 23.43 excluded."
+    },
+    "revenue": {
+      "value": 3117.47,
+      "page": 103,
+      "source": "Statement of Profit and Loss (Note 19)",
+      "note": "VERIFY: no excise line is shown on the face of the P&L, so nothing deducted; Note 19 (revenue breakdown) is not in the attached pages, so nil excise cannot be confirmed. Other income (92.53) excluded."
+    },
+    "sga_expense": {
+      "value": 378.1,
+      "page": 103,
+      "source": "Statement of Profit and Loss (Notes 21 and 24)",
+      "note": "Employee benefits 153.98 + other expenses 224.12."
+    },
+    "short_term_borrowings": {
+      "value": 864.0,
+      "page": 102,
+      "source": "Balance sheet (Note 15)",
+      "note": "Excludes current maturities of long-term debt, recorded separately."
+    },
+    "tax_expense": {
+      "value": 95.84,
+      "page": 103,
+      "source": "Statement of Profit and Loss",
+      "note": "Current 94.68 + deferred 0.94 + prior years 0.22."
+    },
+    "total_assets": {
+      "value": 4503.79,
+      "page": 102,
+      "source": "Balance sheet",
+      "note": ""
+    },
+    "total_equity": {
+      "value": 2856.23,
+      "page": 102,
+      "source": "Balance sheet",
+      "note": ""
+    },
+    "total_liabilities": {
+      "value": 1647.55,
+      "page": 102,
+      "source": "Balance sheet",
+      "note": "Non-current 421.95 + current 1225.60; sum calculated, not printed. Equity plus liabilities is 0.01 below total assets due to rounding in the report."
+    },
+    "trade_receivables": {
+      "value": 1226.2,
+      "page": 102,
+      "source": "Balance sheet (Note 6)",
+      "note": ""
+    }
+  }
+}
