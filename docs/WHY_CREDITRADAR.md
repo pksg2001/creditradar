@@ -2,9 +2,9 @@
 
 **Short answer:** for a one-off quick read, asking Claude directly is fine. Lending needs more than a quick read: every borrower must be judged by the **same method**, with **exact maths**, **checkable evidence**, a **saved record**, and a way to **measure** whether the method works. CreditRadar provides those; Claude provides the reading and judgement.
 
-## The 30-second interview answer
+## In one paragraph
 
-> "Claude is a brilliant analyst, but no bank lets even its best analyst use their own formulas and thresholds for each borrower. CreditRadar is the bank's credit policy, model and filing cabinet: fixed definitions, tested maths, page-cited evidence and saved data. That is what makes decisions consistent across borrowers, and what made it possible to backtest the method on companies that later failed."
+An AI assistant is a capable analyst, but lenders do not let even their best analysts use their own formulas and thresholds for each borrower. CreditRadar plays the role of the credit policy, the standard model and the credit file: fixed definitions, tested calculations, page-cited evidence and saved data. That is what makes decisions consistent across borrowers, and what makes it possible to backtest the method on companies that later failed.
 
 ## What each approach gives you
 
@@ -65,7 +65,7 @@ Neither is enough alone: plain AI is inconsistent and cannot be measured; code a
 
 CreditRadar is for decisions that must be **consistent, explainable and measurable**: lending, credit monitoring and screening many borrowers.
 
-## Likely follow-up questions
+## Common questions
 
 - **"Couldn't you just write a better prompt?"** A prompt can ask for consistency; it cannot enforce it. Code can refuse data without page numbers and calculate the same way every time. Prompts also drift as wording changes; code is versioned and tested.
 - **"Isn't the AI still extracting the numbers, so it can still be wrong?"** Yes. That is why every figure carries its page, the schema rejects incomplete data, and each company is spot-checked by hand. Errors become visible and checkable instead of hidden.

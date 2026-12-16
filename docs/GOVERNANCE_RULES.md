@@ -93,6 +93,6 @@ Every finding must include the **printed page number** and a **short exact quote
 
 Any change must be recorded in the version history with its reason.
 
-## Interview summary
+## Summary
 
-> "Every governance rule is either anchored to Indian regulation, such as SEBI's 2019 pledge-disclosure levels or the Companies Act section 186 limit on inter-corporate lending, defined by auditing categories, or openly labelled as judgement. I changed thresholds only on principle, never to make the backtest look better, and every change is versioned with its reason."
+Every governance rule is either anchored to Indian regulation (SEBI's 2019 pledge-disclosure levels, the Companies Act section 186 limit on inter-corporate lending), defined by auditing categories, or openly labelled as analyst judgement. Thresholds are changed only on principle, never to improve backtest results, and every change is recorded in the version history with its reason.
