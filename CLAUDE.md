@@ -7,14 +7,20 @@ scores and governance red flags.
 
 ## Layout
 
-- `server.py`: MCP server entry point; registers the tools
+- `server.py`: MCP server entry point; registers tools, prompts and resources
 - `ratios.py`: financial ratios (liquidity, leverage, coverage, cash flow, receivables)
 - `forensics.py`: Altman Z''-score and Beneish M-score
-- `governance.py`: governance checklist
+- `governance.py`: governance scoring rules, each with its basis and source
+- `schema.py`: data templates; every figure needs a page, every finding a page and quote
+- `store.py`: save/load figures and governance findings; `compute_all` runs every check
+- `prompts.py`: one-click workflows (`extract_financials`, `extract_governance`)
+- `resources.py`: documents Claude can read (`creditradar://thresholds`, `creditradar://method`)
+- `docs/`: method, governance rules and design rationale
 - `raw_reports/`: annual-report PDFs and trimmed `*_key.pdf` copies (git-ignored)
 - `trim.py`: cuts a report down to the pages the committee needs
-- `data/`: extracted figures per company and year, each with its page number
+- `data/`: extracted figures and governance findings per company and year
 - `reports/`: generated output
+- `logs/`: server log (git-ignored)
 - `tests/`: pytest tests
 
 ## Rules

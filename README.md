@@ -43,12 +43,15 @@ Results: *in progress.*
 
 ## Status
 
-- [x] MCP server connected to Claude Desktop
+- [x] MCP server connected to Claude Desktop: 15 tools, 2 prompts, 2 resources
 - [x] 6 credit ratios with RED / AMBER / GREEN status and stated rules
 - [x] Forensic scores: Altman Z'' (bankruptcy risk) and Beneish M (earnings manipulation), with the drivers behind each score
-- [x] 17 automated tests
-- [ ] Evidence-linked data extraction (every figure with its page)
-- [ ] Governance red flags: pledging, related-party exposure, auditor remarks, contingent liabilities
+- [x] Evidence-linked data extraction: every figure saved with its printed page number and source; incomplete data refused
+- [x] Governance red flags with quoted evidence: pledging, related-party exposure, auditor remarks, contingent liabilities, restatements
+- [x] Thresholds anchored to Indian regulation where one exists ([docs/GOVERNANCE_RULES.md](docs/GOVERNANCE_RULES.md))
+- [x] 4 companies extracted and spot-checked by hand (Jet Airways, Cox & Kings, Titan, Asian Paints)
+- [x] 53 automated tests
+- [ ] Governance extracted for all companies
 - [ ] Credit committee workflow (Analyst, Skeptic, Chair)
 - [ ] Backtest scorecard
 
