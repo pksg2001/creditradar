@@ -1,0 +1,251 @@
+{
+  "company": "Jet Airways",
+  "fy": "FY2018",
+  "unit": "INR crore",
+  "basis": "standalone",
+  "report_file": "jet_FY2018_key.pdf",
+  "current_year": {
+    "cost_of_goods_sold": {
+      "value": 6953.25,
+      "page": 89,
+      "source": "Statement of Profit and Loss",
+      "note": "Aircraft fuel only (airline rule). Lease rentals 2316.21 excluded from COGS and SGA. Components and spares consumed 144.46 (p.153) not added."
+    },
+    "current_assets": {
+      "value": 7053.45,
+      "page": 88,
+      "source": "Balance sheet",
+      "note": "As reported; includes assets held for sale 1728.91 (nil in prior year)."
+    },
+    "current_liabilities": {
+      "value": 14189.25,
+      "page": 88,
+      "source": "Balance sheet",
+      "note": "As reported."
+    },
+    "current_maturities_ltd": {
+      "value": 3108.03,
+      "page": 117,
+      "source": "Note 26",
+      "note": "Long-term debt 2121.18 + finance leases 986.85. Accrued interest excluded."
+    },
+    "depreciation": {
+      "value": 620.57,
+      "page": 89,
+      "source": "Statement of Profit and Loss",
+      "note": "As reported."
+    },
+    "finance_costs": {
+      "value": 842.86,
+      "page": 89,
+      "source": "Statement of Profit and Loss",
+      "note": "As reported; operating lease rentals not included."
+    },
+    "long_term_borrowings": {
+      "value": 5085.56,
+      "page": 88,
+      "source": "Balance sheet",
+      "note": "Includes long-term finance lease obligations 1067.28 (Note 20, p.114)."
+    },
+    "net_profit": {
+      "value": -767.62,
+      "page": 89,
+      "source": "Statement of Profit and Loss",
+      "note": "Loss for the year, before OCI."
+    },
+    "operating_cash_flow": {
+      "value": 1697.64,
+      "page": 90,
+      "source": "Cash flow statement",
+      "note": "Includes 2056.92 inflow from changes in trade payables, other financial liabilities, provisions and other liabilities."
+    },
+    "ppe_net": {
+      "value": 2891.27,
+      "page": 88,
+      "source": "Balance sheet",
+      "note": "PPE line only. Excludes CWIP 24.74, investment property 697.27 and assets held for sale 1728.91."
+    },
+    "profit_before_tax": {
+      "value": -767.62,
+      "page": 89,
+      "source": "Statement of Profit and Loss",
+      "note": "Loss, after other income of 671.84."
+    },
+    "retained_earnings": {
+      "value": -10856.7,
+      "page": 112,
+      "source": "Note 19",
+      "note": "Retained earnings -10877.68 + general reserve 20.98. Other reserves excluded."
+    },
+    "revenue": {
+      "value": 23286.53,
+      "page": 89,
+      "source": "Statement of Profit and Loss",
+      "note": "Revenue from operations; other income 671.84 excluded. No excise line; p.50 revenue breakdown adds up to this total. Note 29 not in extract."
+    },
+    "sga_expense": {
+      "value": 13993.1,
+      "page": 89,
+      "source": "Statement of Profit and Loss",
+      "note": "Employee 2995.35 + selling and distribution 2826.32 + other expenses 8171.43. Lease rentals excluded. Other expenses include operating costs such as landing and navigation."
+    },
+    "short_term_borrowings": {
+      "value": 209.56,
+      "page": 88,
+      "source": "Balance sheet",
+      "note": "Current borrowings (Note 24)."
+    },
+    "tax_expense": {
+      "value": 0.0,
+      "page": 89,
+      "source": "Statement of Profit and Loss",
+      "note": "Reported as nil; no deferred tax line."
+    },
+    "total_assets": {
+      "value": 12501.23,
+      "page": 88,
+      "source": "Balance sheet",
+      "note": "As reported."
+    },
+    "total_equity": {
+      "value": -7242.0,
+      "page": 88,
+      "source": "Balance sheet",
+      "note": "Negative net worth."
+    },
+    "total_liabilities": {
+      "value": 19743.23,
+      "page": 88,
+      "source": "Balance sheet",
+      "note": "Non-current 5553.98 + current 14189.25."
+    },
+    "trade_receivables": {
+      "value": 1279.35,
+      "page": 88,
+      "source": "Balance sheet",
+      "note": "Current trade receivables."
+    }
+  },
+  "prior_year": {
+    "cost_of_goods_sold": {
+      "value": 5473.78,
+      "page": 89,
+      "source": "Statement of Profit and Loss",
+      "note": "Aircraft fuel only (airline rule). Lease rentals 2278.00 excluded from COGS and SGA. Components and spares consumed 132.91 (p.153) not added."
+    },
+    "current_assets": {
+      "value": 5334.94,
+      "page": 88,
+      "source": "Balance sheet",
+      "note": "As reported; no assets held for sale."
+    },
+    "current_liabilities": {
+      "value": 11703.91,
+      "page": 88,
+      "source": "Balance sheet",
+      "note": "As reported."
+    },
+    "current_maturities_ltd": {
+      "value": 1857.35,
+      "page": 117,
+      "source": "Note 26",
+      "note": "Long-term debt 1092.35 + finance leases 765.00. Accrued interest excluded."
+    },
+    "depreciation": {
+      "value": 670.9,
+      "page": 89,
+      "source": "Statement of Profit and Loss",
+      "note": "As reported."
+    },
+    "finance_costs": {
+      "value": 851.09,
+      "page": 89,
+      "source": "Statement of Profit and Loss",
+      "note": "As reported; operating lease rentals not included."
+    },
+    "long_term_borrowings": {
+      "value": 6967.85,
+      "page": 88,
+      "source": "Balance sheet",
+      "note": "Includes long-term finance lease obligations 2043.88 (Note 20, p.114)."
+    },
+    "net_profit": {
+      "value": 1482.52,
+      "page": 89,
+      "source": "Statement of Profit and Loss",
+      "note": "Before OCI."
+    },
+    "operating_cash_flow": {
+      "value": 960.85,
+      "page": 90,
+      "source": "Cash flow statement",
+      "note": "Comparative column."
+    },
+    "ppe_net": {
+      "value": 4859.55,
+      "page": 88,
+      "source": "Balance sheet",
+      "note": "PPE line only. Excludes CWIP 709.30."
+    },
+    "profit_before_tax": {
+      "value": 1482.32,
+      "page": 89,
+      "source": "Statement of Profit and Loss",
+      "note": "After other income of 1488.52, which exceeds the whole profit before tax."
+    },
+    "retained_earnings": {
+      "value": -10089.08,
+      "page": 112,
+      "source": "Note 19",
+      "note": "Retained earnings -10110.06 + general reserve 20.98. Other reserves excluded."
+    },
+    "revenue": {
+      "value": 21552.35,
+      "page": 89,
+      "source": "Statement of Profit and Loss",
+      "note": "Revenue from operations; other income 1488.52 excluded. No excise line; p.50 revenue breakdown adds up to this total. Note 29 not in extract."
+    },
+    "sga_expense": {
+      "value": 12284.78,
+      "page": 89,
+      "source": "Statement of Profit and Loss",
+      "note": "Employee 2890.01 + selling and distribution 2531.05 + other expenses 6863.72. Lease rentals excluded."
+    },
+    "short_term_borrowings": {
+      "value": 252.52,
+      "page": 88,
+      "source": "Balance sheet",
+      "note": "Current borrowings (Note 24)."
+    },
+    "tax_expense": {
+      "value": -0.2,
+      "page": 89,
+      "source": "Statement of Profit and Loss",
+      "note": "Credit for excess provisions of earlier years; no current or deferred tax."
+    },
+    "total_assets": {
+      "value": 12648.27,
+      "page": 88,
+      "source": "Balance sheet",
+      "note": "As reported."
+    },
+    "total_equity": {
+      "value": -6475.87,
+      "page": 88,
+      "source": "Balance sheet",
+      "note": "Negative net worth."
+    },
+    "total_liabilities": {
+      "value": 19124.14,
+      "page": 88,
+      "source": "Balance sheet",
+      "note": "Non-current 7420.23 + current 11703.91."
+    },
+    "trade_receivables": {
+      "value": 1333.62,
+      "page": 88,
+      "source": "Balance sheet",
+      "note": "Current trade receivables."
+    }
+  }
+}
