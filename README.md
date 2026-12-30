@@ -41,6 +41,31 @@ Example: [the Future Retail memo](reports/memos/futureretail_FY2019.md), where p
 
 ## How it works
 
+```mermaid
+flowchart TD
+    A["Annual report (PDF)"] --> B["1. READ: Claude<br/>20 figures and 5 governance findings,<br/>each with its page number"]
+    B --> C["2. CALCULATE: Python<br/>Ratios, Altman Z'', Beneish M,<br/>RED / AMBER / GREEN flags"]
+    C --> D["3. HIDE: Python<br/>Removes the name, year and rupee amounts"]
+    D --> E["4. DEBATE: Claude, in a new chat"]
+    E --> F["Analyst<br/>Why lend?"]
+    F --> G["Skeptic<br/>Why not?"]
+    G --> H["Chair<br/>Decides"]
+    H --> I{"Every RED flag<br/>reviewed?"}
+    I -- "No: refused" --> H
+    I -- Yes --> J["5. RECORD: Python<br/>Lend / Lend with conditions / Decline"]
+    J --> K["Credit memo"]
+    J --> L["Scorecard: compared with<br/>what really happened"]
+
+    classDef ai fill:#e4deff,stroke:#6b5bd2,color:#1f1a3d
+    classDef py fill:#d3f0e6,stroke:#1f8a68,color:#0d3b2c
+    classDef io fill:#f1efe8,stroke:#7a786f,color:#2c2b27
+    class B,E,F,G,H ai
+    class C,D,I,J py
+    class A,K,L io
+```
+
+Purple steps are Claude (reading and judgement). Green steps are Python (calculation and rules).
+
 | Step | Who | What happens |
 | --- | --- | --- |
 | 1. Read | Claude | Extracts 20 figures for two years, each with its page, and 5 governance findings, each with a page and a quote |
