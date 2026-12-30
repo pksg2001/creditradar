@@ -210,5 +210,58 @@
         "page": 118
       }
     }
+  },
+  "Case E": {
+    "company": "Future Retail",
+    "fy": "FY2019",
+    "sector": "Consumer products",
+    "outcome": "unknown",
+    "context": {
+      "inventories": {
+        "current": 5065.59,
+        "prior": 4417.41,
+        "page": 122
+      },
+      "cash_and_bank": {
+        "current": 252.81,
+        "prior": 214.98,
+        "page": 122
+      },
+      "current_investments": {
+        "current": 0.0,
+        "prior": 0.0,
+        "page": 122
+      },
+      "trade_payables": {
+        "current": 2937.32,
+        "prior": 3424.23,
+        "page": 122
+      },
+      "assets_held_for_sale": {
+        "current": 0.0,
+        "prior": 0.0,
+        "page": 122
+      },
+      "other_income": {
+        "current": 20.47,
+        "prior": 11.67,
+        "page": 123
+      },
+      "operating_profit_before_working_capital": {
+        "current": 1070.18,
+        "prior": 842.46,
+        "page": 126
+      },
+      "loans_and_guarantees_to_subsidiaries": {
+        "current": 0.0,
+        "prior": 0.0,
+        "page": 149
+      },
+      "guarantees_counted_in_both_governance_checks": {
+        "current": 0.0,
+        "prior": 0.0,
+        "page": 151
+      }
+    }
   }
 }

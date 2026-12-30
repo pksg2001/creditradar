@@ -1,0 +1,51 @@
+{
+  "company": "Future Retail",
+  "fy": "FY2019",
+  "unit": "INR crore",
+  "pledge": {
+    "pct_of_promoter_shares_pledged": 48.15,
+    "prior_year_pct": 43.32,
+    "promoter_holding_pct": 47.02,
+    "detail": "The table states pledged/encumbered shares as a % of the company's TOTAL shares: 22.64% at year end (prior year 20.17%). Converted to a % of promoter shares: 22.64 / 47.02 = 48.15%; prior year 20.17 / 46.56 = 43.32%. All pledged shares belong to the one main promoter holding entity.",
+    "evidence": {
+      "page": 69,
+      "quote": "Total 23,37,40,436 46.56 20.17 23,63,07,631 47.02 22.64 0.46"
+    }
+  },
+  "related_party": {
+    "exposure": 961.54,
+    "detail": "VERIFY: derived minimum, not a reported figure. The related-party note shows no line for loans, advances or guarantees, and does not say what its receivables are. Related parties owed 1,278.00 in total (1.36 + 4.42 + 1,120.06 + 152.16) against 306.59 the year before. Total trade receivables of the whole company are only 316.46 (p.122), so at least 1,278.00 - 316.46 = 961.54 must sit in deposits, advances or other assets rather than ordinary sales credit. Upper reading is the full 1,278.00; the reading on expressly labelled loans and guarantees only is 0. The CARO annexure (p.118) says no loans were granted to parties in the section 189 register. Corporate guarantees given of 3,602.63 (p.151) do not name the beneficiary, so they are counted only as contingent liabilities; if they were for related parties this exposure would be far higher.",
+    "evidence": {
+      "page": 149,
+      "quote": "Receivable 1.36 4.42 1,120.06 152.16 -"
+    }
+  },
+  "auditor": {
+    "opinion": "unmodified",
+    "emphasis_of_matter": false,
+    "going_concern_doubt": false,
+    "caro_default_reported": false,
+    "detail": "Unmodified opinion (p.115). Pages 115-119 contain no emphasis of matter and no going-concern doubt; going concern appears only in standard responsibilities wording (p.116). CARO clause viii (p.119) reports no default on bank loans. CARO clause x mentions immaterial frauds on the company, provided for. Annexure B on internal controls is not in the attached pages, but p.117 says its opinion is unmodified.",
+    "evidence": {
+      "page": 119,
+      "quote": "the Company has not defaulted in repayment of loans or borrowings from banks."
+    }
+  },
+  "contingent": {
+    "total": 4203.13,
+    "detail": "Sum of Note 42: VAT claims 18.86 + letters of credit 445.30 + others 45.46 + bank guarantees 90.88 + corporate guarantees given 3,602.63. Prior year 5,026.47, with no bank guarantee figure shown. Beneficiary of the corporate guarantees is not stated. Not included: service tax on rent of 79.42 not provided for, disclosed separately in Note 43 (p.151); adding it would give 4,282.55.",
+    "evidence": {
+      "page": 151,
+      "quote": "Corporate Guarantees Given ` 3602.63 crore (2018 : ` 4467.48 crore)"
+    }
+  },
+  "restatement": {
+    "found": false,
+    "kind": null,
+    "detail": "No corrigendum, restatement, error correction or regrouping wording found in the attached pages. The report says the years are not comparable because of demergers and acquisitions, but does not say prior-year figures were restated. VERIFY: Notes 1-16, 32-35 and 52-53 are not in the attachment, and regrouping notes often appear at the end.",
+    "evidence": {
+      "page": 114,
+      "quote": "The financial results for the year ended March 31, 2019 are not comparable with previous years"
+    }
+  }
+}

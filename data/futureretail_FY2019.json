@@ -1,0 +1,251 @@
+{
+  "company": "Future Retail",
+  "fy": "FY2019",
+  "unit": "INR crore",
+  "basis": "standalone",
+  "report_file": "futureretail_FY2019_key.pdf",
+  "current_year": {
+    "cost_of_goods_sold": {
+      "value": 14781.08,
+      "page": 123,
+      "source": "Statement of Profit and Loss",
+      "note": "Purchase of stock-in-trade 15,431.85 plus change in inventories (650.77). Agrees to COGS on p.114."
+    },
+    "current_assets": {
+      "value": 8122.09,
+      "page": 122,
+      "source": "Balance sheet",
+      "note": "Total current assets as reported."
+    },
+    "current_liabilities": {
+      "value": 6105.67,
+      "page": 122,
+      "source": "Balance sheet",
+      "note": "Total current liabilities as reported; includes current maturities of long-term debt."
+    },
+    "current_maturities_ltd": {
+      "value": 103.06,
+      "page": 141,
+      "source": "Note 22",
+      "note": "Reported in other current financial liabilities. Total debt of 2,657.04 agrees to p.114."
+    },
+    "depreciation": {
+      "value": 100.59,
+      "page": 123,
+      "source": "Statement of Profit and Loss",
+      "note": "Depreciation and amortisation as reported."
+    },
+    "finance_costs": {
+      "value": 223.98,
+      "page": 123,
+      "source": "Statement of Profit and Loss (Note 29)",
+      "note": "Interest expense 218.28 + other borrowing costs 5.70."
+    },
+    "long_term_borrowings": {
+      "value": 375.31,
+      "page": 122,
+      "source": "Balance sheet (Note 17)",
+      "note": "Non-current bank loans; excludes current maturities."
+    },
+    "net_profit": {
+      "value": 732.81,
+      "page": 123,
+      "source": "Statement of Profit and Loss",
+      "note": "Profit for the year, before other comprehensive income of 5.81."
+    },
+    "operating_cash_flow": {
+      "value": -302.02,
+      "page": 126,
+      "source": "Statement of Cash Flow",
+      "note": "Net cash used in operating activities, after taxes paid 15.59. Negative as reported."
+    },
+    "ppe_net": {
+      "value": 862.64,
+      "page": 122,
+      "source": "Balance sheet (Note 2)",
+      "note": "Excludes capital work-in-progress 147.82, intangible assets 578.18 and intangibles under development 42.36."
+    },
+    "profit_before_tax": {
+      "value": 732.81,
+      "page": 123,
+      "source": "Statement of Profit and Loss",
+      "note": "No exceptional item in the current year."
+    },
+    "retained_earnings": {
+      "value": 626.6,
+      "page": 124,
+      "source": "Statement of Changes in Equity",
+      "note": "Closing retained earnings. No general reserve is reported, so nothing added. Excludes capital reserve (124.20) and securities premium 3,232.61."
+    },
+    "revenue": {
+      "value": 20164.9,
+      "page": 123,
+      "source": "Statement of Profit and Loss (Note 25)",
+      "note": "Already net of VAT, sales tax and GST of 1,892.05 (Note 25, p.142). No excise duty line is reported, so no excise adjustment made. Includes other operating revenue 768.79; excludes other income 20.47."
+    },
+    "sga_expense": {
+      "value": 4346.91,
+      "page": 123,
+      "source": "Statement of Profit and Loss (Notes 28, 30)",
+      "note": "Employee benefits 1,074.41 + other expenses 3,272.50. Other expenses include rent and lease rentals of 1,487.38 (p.142)."
+    },
+    "short_term_borrowings": {
+      "value": 2178.67,
+      "page": 122,
+      "source": "Balance sheet (Note 20)",
+      "note": "Bank loan 50.00 + working capital loans and others 2,128.67; excludes current maturities."
+    },
+    "tax_expense": {
+      "value": 0.0,
+      "page": 123,
+      "source": "Statement of Profit and Loss (Note 35)",
+      "note": "Reported as nil for both current and deferred tax. Genuinely zero, not missing."
+    },
+    "total_assets": {
+      "value": 10527.68,
+      "page": 122,
+      "source": "Balance sheet",
+      "note": "As reported."
+    },
+    "total_equity": {
+      "value": 3851.95,
+      "page": 122,
+      "source": "Balance sheet",
+      "note": "Equity share capital 100.52 + other equity 3,751.43."
+    },
+    "total_liabilities": {
+      "value": 6675.73,
+      "page": 122,
+      "source": "Balance sheet",
+      "note": "Added: non-current 570.06 + current 6,105.67. Agrees to total assets less total equity."
+    },
+    "trade_receivables": {
+      "value": 316.46,
+      "page": 122,
+      "source": "Balance sheet (Note 9)",
+      "note": "Trade receivables line only. Note 9 is not in the attached extract. Excludes current deposits 1,540.13 and other current assets 847.26."
+    }
+  },
+  "prior_year": {
+    "cost_of_goods_sold": {
+      "value": 13740.68,
+      "page": 123,
+      "source": "Statement of Profit and Loss",
+      "note": "Purchase of stock-in-trade 14,422.55 plus change in inventories (681.87). Agrees to COGS on p.114."
+    },
+    "current_assets": {
+      "value": 6735.87,
+      "page": 122,
+      "source": "Balance sheet",
+      "note": "Total current assets as reported."
+    },
+    "current_liabilities": {
+      "value": 4704.12,
+      "page": 122,
+      "source": "Balance sheet",
+      "note": "Total current liabilities as reported; includes current maturities of long-term debt."
+    },
+    "current_maturities_ltd": {
+      "value": 61.67,
+      "page": 141,
+      "source": "Note 22",
+      "note": "Reported in other current financial liabilities. Total debt of 1,286.41 agrees to p.114."
+    },
+    "depreciation": {
+      "value": 53.43,
+      "page": 123,
+      "source": "Statement of Profit and Loss",
+      "note": "Depreciation and amortisation as reported."
+    },
+    "finance_costs": {
+      "value": 175.38,
+      "page": 123,
+      "source": "Statement of Profit and Loss (Note 29)",
+      "note": "Interest expense 167.12 + other borrowing costs 8.26."
+    },
+    "long_term_borrowings": {
+      "value": 223.33,
+      "page": 122,
+      "source": "Balance sheet (Note 17)",
+      "note": "Non-current bank loans; excludes current maturities."
+    },
+    "net_profit": {
+      "value": 11.31,
+      "page": 123,
+      "source": "Statement of Profit and Loss",
+      "note": "After exceptional loss of 603.87; before other comprehensive income of 1.96."
+    },
+    "operating_cash_flow": {
+      "value": 632.33,
+      "page": 126,
+      "source": "Statement of Cash Flow",
+      "note": "Net cash from operating activities, after taxes paid 15.40."
+    },
+    "ppe_net": {
+      "value": 488.62,
+      "page": 122,
+      "source": "Balance sheet (Note 2)",
+      "note": "Excludes capital work-in-progress 24.31, intangible assets 529.94 and intangibles under development 9.27."
+    },
+    "profit_before_tax": {
+      "value": 11.31,
+      "page": 123,
+      "source": "Statement of Profit and Loss",
+      "note": "After exceptional loss on sale of investment of 603.87. Before the exceptional item it was 615.18."
+    },
+    "retained_earnings": {
+      "value": -112.02,
+      "page": 124,
+      "source": "Statement of Changes in Equity",
+      "note": "Closing accumulated deficit. No general reserve is reported, so nothing added. Excludes capital reserve (124.20) and securities premium 3,224.69."
+    },
+    "revenue": {
+      "value": 18477.97,
+      "page": 123,
+      "source": "Statement of Profit and Loss (Note 25)",
+      "note": "Already net of VAT, sales tax and GST of 1,628.17 (Note 25, p.142). No excise duty line is reported although the year includes April-June 2017, so no excise adjustment made."
+    },
+    "sga_expense": {
+      "value": 3904.97,
+      "page": 123,
+      "source": "Statement of Profit and Loss (Notes 28, 30)",
+      "note": "Employee benefits 929.95 + other expenses 2,975.02. Excludes exceptional item 603.87."
+    },
+    "short_term_borrowings": {
+      "value": 1001.41,
+      "page": 122,
+      "source": "Balance sheet (Note 20)",
+      "note": "Working capital loans and others; excludes current maturities."
+    },
+    "tax_expense": {
+      "value": 0.0,
+      "page": 123,
+      "source": "Statement of Profit and Loss (Note 35)",
+      "note": "Reported as nil for both current and deferred tax. Genuinely zero, not missing."
+    },
+    "total_assets": {
+      "value": 8194.48,
+      "page": 122,
+      "source": "Balance sheet",
+      "note": "As reported."
+    },
+    "total_equity": {
+      "value": 3096.27,
+      "page": 122,
+      "source": "Balance sheet",
+      "note": "Equity share capital 100.40 + other equity 2,995.87."
+    },
+    "total_liabilities": {
+      "value": 5098.21,
+      "page": 122,
+      "source": "Balance sheet",
+      "note": "Added: non-current 394.09 + current 4,704.12. Agrees to total assets less total equity."
+    },
+    "trade_receivables": {
+      "value": 238.35,
+      "page": 122,
+      "source": "Balance sheet (Note 9)",
+      "note": "Trade receivables line only. Note 9 is not in the attached extract. Excludes current deposits 1,306.50 and other current assets 475.73."
+    }
+  }
+}
