@@ -72,16 +72,16 @@
       "note": "After exceptional items of 91.65"
     },
     "retained_earnings": {
-      "value": 1903.09,
+      "value": 4968.82,
       "page": 124,
       "source": "Statement of changes in Equity",
-      "note": "Retained earnings column only; general reserve of 3,065.73 is excluded"
+      "note": "Retained earnings 1,903.09 + general reserve 3,065.73."
     },
     "revenue": {
-      "value": 15655.85,
+      "value": 15621.3,
       "page": 123,
       "source": "Statement of Profit and Loss",
-      "note": ""
+      "note": "Net of excise duty: 15,655.85 reported less 34.55 excise duty (same page)."
     },
     "sga_expense": {
       "value": 2502.25,
@@ -194,16 +194,16 @@
       "note": "After exceptional items of 96.37"
     },
     "retained_earnings": {
-      "value": 1268.02,
+      "value": 4083.75,
       "page": 124,
       "source": "Statement of changes in Equity",
-      "note": "Retained earnings column only; general reserve of 2,815.73 is excluded"
+      "note": "Retained earnings 1,268.02 + general reserve 2,815.73."
     },
     "revenue": {
-      "value": 12998.87,
+      "value": 12896.52,
       "page": 123,
       "source": "Statement of Profit and Loss",
-      "note": ""
+      "note": "Net of excise duty: 12,998.87 reported less 102.35 excise duty (same page)."
     },
     "sga_expense": {
       "value": 2412.36,

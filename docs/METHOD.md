@@ -31,5 +31,5 @@ See [GOVERNANCE_RULES.md](GOVERNANCE_RULES.md): each governance rule is anchored
 ## Known limits
 - Thresholds are rules of thumb for Indian non-financial companies, not regulatory limits.
 - Not designed for banks or NBFCs.
-- Figures are read by AI from annual reports and spot-checked by hand.
+- Figures are read by AI from annual reports and a sample is cross-checked against the report pages.
 - A small backtest shows the method can work; it does not prove its accuracy.

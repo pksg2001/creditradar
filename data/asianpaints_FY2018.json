@@ -78,10 +78,10 @@
       "note": "Includes general reserve: 3,387.91 retained earnings + 4,166.74 general reserve"
     },
     "revenue": {
-      "value": 14559.55,
+      "value": 14167.86,
       "page": 151,
       "source": "Statement of Profit and Loss",
-      "note": "14,316.13 products + 13.04 services + 230.38 other operating revenues. Gross of excise duty 391.69 (Q1 only, pre-GST); net of excise 14,167.86. Excludes other income 277.50."
+      "note": "Net of excise duty: 14,316.13 products + 13.04 services + 230.38 other operating revenues = 14,559.55, less 391.69 excise duty (Q1 only, pre-GST). Excludes other income 277.50."
     },
     "sga_expense": {
       "value": 3250.51,
@@ -200,10 +200,10 @@
       "note": "Includes general reserve: 2,672.53 retained earnings + 4,166.74 general reserve"
     },
     "revenue": {
-      "value": 14360.43,
+      "value": 12647.11,
       "page": 151,
       "source": "Statement of Profit and Loss",
-      "note": "14,154.54 products + 7.59 services + 198.30 other operating revenues. Gross of excise duty 1,713.32 (full year); net of excise 12,647.11. Excludes other income 300.17."
+      "note": "Net of excise duty: 14,154.54 products + 7.59 services + 198.30 other operating revenues = 14,360.43, less 1,713.32 excise duty (full year). Excludes other income 300.17."
     },
     "sga_expense": {
       "value": 3107.87,

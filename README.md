@@ -39,7 +39,9 @@ The committee is tested only on reports published **before** trouble surfaced:
 | Asian Paints | FY2017-18 | Healthy (control) |
 | Titan | FY2017-18 | Healthy (control) |
 
-Results: *in progress.*
+Results: *in progress.* Future Retail has not been extracted yet.
+
+**Known limit:** the AI model may already know from its training what happened to these companies. The Python scores are unaffected, but the committee's verdicts could be, so they should not be read as proof of prediction.
 
 ## Status
 
@@ -49,9 +51,9 @@ Results: *in progress.*
 - [x] Evidence-linked data extraction: every figure saved with its printed page number and source; incomplete data refused
 - [x] Governance red flags with quoted evidence: pledging, related-party exposure, auditor remarks, contingent liabilities, restatements
 - [x] Thresholds anchored to Indian regulation where one exists ([docs/GOVERNANCE_RULES.md](docs/GOVERNANCE_RULES.md))
-- [x] 4 companies extracted and spot-checked by hand (Jet Airways, Cox & Kings, Titan, Asian Paints)
-- [x] 53 automated tests
-- [ ] Governance extracted for all companies
+- [x] 4 companies extracted, with a sample of figures cross-checked against the reports (Jet Airways, Cox & Kings, Titan, Asian Paints)
+- [x] 60 automated tests
+- [x] Governance extracted for all 4 companies
 - [ ] Credit committee workflow (Analyst, Skeptic, Chair)
 - [ ] Backtest scorecard
 

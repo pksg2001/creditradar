@@ -11,7 +11,7 @@ An AI assistant is a capable analyst, but lenders do not let even their best ana
 | Need | Plain AI assistant with a PDF | With CreditRadar |
 | --- | --- | --- |
 | Same method every time | Defines terms its own way each time (is gold on loan "debt"? EBIT before or after exceptional items?) | Definitions fixed in code; every company measured the same way |
-| Exact maths | Beneish M needs 24 inputs and 8 sub-calculations; a language model can slip on arithmetic without anyone noticing | Tested Python (22 automated tests); same inputs always give the same answer |
+| Exact maths | Beneish M needs 24 inputs and 8 sub-calculations; a language model can slip on arithmetic without anyone noticing | Tested Python (60 automated tests); same inputs always give the same answer |
 | Same thresholds | "Is 1.3x interest cover bad?" can be answered differently on different days | Thresholds written down in one place (`ratios.py`, `forensics.py`), visible and changeable |
 | Evidence | Cites pages if asked, sometimes | Every figure must carry its printed page number and source, or the save is refused (`schema.py`) |
 | Memory | Lost when the chat ends | Saved per company and year in `data/`, reusable and version-controlled |
@@ -44,9 +44,9 @@ Neither is enough alone: plain AI is inconsistent and cannot be measured; code a
 ## Evidence from this project
 
 - **Arithmetic and definitions:** extraction choices are recorded in each figure's `note` (for example Titan's gold on loan treated as short-term borrowing), so a reviewer can see and challenge every definition.
-- **Spot-checks:** 13 Titan figures and 9 Asian Paints figures were checked by hand against the report pages; all matched.
-- **Why judgement is still needed:** the formulas flagged Titan, a healthy company, RED twice (Beneish M and receivable days). Both were false alarms explained only by reading the report (gold-loan repayments classified as operating cash flow; a cash-sales business with tiny receivables). Code alone would have raised two false alarms; AI alone would not have applied a consistent method.
-- **Baseline test (Day 6):** plain Claude, without CreditRadar, is asked three times in separate chats to calculate Altman Z'' and Beneish M for Jet Airways FY2018. Results are compared with each other and with CreditRadar's result (Altman Z'' = -3.67, using retained earnings + general reserve from Note 19; an earlier hand calculation using total other equity gave -2.76 because it wrongly included securities premium).
+- **Spot-checks:** a sample of each company's extracted figures was compared with the report pages in a separate AI-assisted pass. The sampled values matched. The pass also found two definition differences (revenue gross of excise duty for Titan and Asian Paints; Titan's retained earnings without the general reserve), which were corrected so that every company follows the same rules.
+- **Why judgement is still needed:** the Beneish M-score flags Titan, a healthy company, as RED (-1.38 against a threshold of -1.78). The report offers context a formula cannot weigh: cash was absorbed by a 943 crore rise in inventories and 263 crore of gold-loan repayments, both inside operating cash flow (p.125), and receivables rose from a very small base (about 3 to 4.5 days of sales). No single item explains the flag: adjusting only for the gold loan (-1.51) or only for receivables (-1.73) leaves it RED; adjusting for both gives -1.86. Deciding whether that is a real risk or a false alarm takes a reader, not a threshold.
+- **Baseline test (Day 6):** plain Claude, without CreditRadar, is asked three times in separate chats to calculate Altman Z'' and Beneish M for Jet Airways FY2018. Results are compared with each other and with CreditRadar's result (Altman Z'' = -3.67, using retained earnings + general reserve from Note 19; an earlier calculation using total other equity gave -2.76 because it wrongly included securities premium).
 
 | Run | Altman Z'' | Beneish M | Inputs or definitions that differed |
 | --- | --- | --- | --- |
@@ -68,5 +68,5 @@ CreditRadar is for decisions that must be **consistent, explainable and measurab
 ## Common questions
 
 - **"Couldn't you just write a better prompt?"** A prompt can ask for consistency; it cannot enforce it. Code can refuse data without page numbers and calculate the same way every time. Prompts also drift as wording changes; code is versioned and tested.
-- **"Isn't the AI still extracting the numbers, so it can still be wrong?"** Yes. That is why every figure carries its page, the schema rejects incomplete data, and each company is spot-checked by hand. Errors become visible and checkable instead of hidden.
+- **"Isn't the AI still extracting the numbers, so it can still be wrong?"** Yes. That is why every figure carries its page, the schema rejects incomplete data, and a sample of each company's figures is cross-checked against the report. Errors become visible and checkable instead of hidden.
 - **"How would this scale to 500 companies?"** Serve reports from the server instead of attaching them, process in batches, and send only flagged or low-confidence cases to a human reviewer.

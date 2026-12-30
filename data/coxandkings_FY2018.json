@@ -81,7 +81,7 @@
       "value": 2622.74,
       "page": 103,
       "source": "Statement of Profit and Loss (Note 19)",
-      "note": "VERIFY: no excise line is shown on the face of the P&L, so nothing deducted; Note 19 (revenue breakdown) is not in the attached pages, so nil excise cannot be confirmed. Other income (119.19) excluded."
+      "note": "Sale of services 2,595.27 + other operating revenues 27.47 (Note 19, p.127, checked in the full report); no excise duty. Other income (119.19) excluded."
     },
     "sga_expense": {
       "value": 436.96,
@@ -203,7 +203,7 @@
       "value": 3117.47,
       "page": 103,
       "source": "Statement of Profit and Loss (Note 19)",
-      "note": "VERIFY: no excise line is shown on the face of the P&L, so nothing deducted; Note 19 (revenue breakdown) is not in the attached pages, so nil excise cannot be confirmed. Other income (92.53) excluded."
+      "note": "Sale of services 3,091.92 + other operating revenues 25.55 (Note 19, p.127, checked in the full report); no excise duty. Other income (92.53) excluded."
     },
     "sga_expense": {
       "value": 378.1,
