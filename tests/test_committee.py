@@ -12,7 +12,7 @@ import store
 from tests.test_governance import findings
 from tests.test_store import year
 
-CASES = [label[-1] for label in committee._cases()]
+CASES = [label[-1] for label, c in committee._cases().items() if "withdrawn" not in c]
 
 
 @pytest.fixture(autouse=True)
@@ -144,3 +144,38 @@ def test_outcome_only_after_a_verdict_and_only_once(new_company):
     assert "| caught |" in backtest.scorecard()
     with pytest.raises(SystemExit, match="already"):
         backtest.set_outcome("A", "healthy")
+
+
+def test_data_is_locked_after_a_verdict_until_withdrawn(new_company):
+    committee.add_case("New Co", "FY2020", "Industrials", CONTEXT)
+    store.save_financials("New Co", "FY2020", "INR crore", "n.pdf", year(), year())   # still open
+    verdict("A")
+    with pytest.raises(ToolError, match="locked"):
+        store.save_financials("New Co", "FY2020", "INR crore", "n.pdf", year(), year())
+    with pytest.raises(ToolError, match="locked"):
+        store.save_governance("New Co", "FY2020", "INR crore", **findings())
+    backtest.withdraw("A", "a figure was misread")
+    store.save_financials("New Co", "FY2020", "INR crore", "n.pdf", year(), year())
+
+
+def test_withdrawn_case_stays_visible_and_its_letter_is_not_reused(new_company):
+    committee.add_case("New Co", "FY2020", "Industrials", CONTEXT)
+    verdict("A")
+    backtest.withdraw("A", "a figure was misread")
+    text = backtest.scorecard()
+    assert "Withdrawn: Case A" in text and "misread" in text and "| Case A |" not in text
+    with pytest.raises(ToolError, match="withdrawn"):
+        committee.case_file("A")
+    assert committee.add_case("New Co", "FY2020", "Industrials", CONTEXT)["created"] == "Case B"
+
+
+def test_deleting_a_case_never_causes_an_overwrite(new_company, tmp_path):
+    keep = {"company": "Other Co", "fy": "FY2020"}
+    (tmp_path / "cases.json").write_text(json.dumps({"Case A": keep, "Case C": keep}))
+    assert committee.add_case("New Co", "FY2020", "Industrials", CONTEXT)["created"] == "Case D"
+
+
+def test_withdrawing_needs_a_reason(new_company):
+    committee.add_case("New Co", "FY2020", "Industrials", CONTEXT)
+    with pytest.raises(SystemExit, match="reason"):
+        backtest.withdraw("A", "oops")

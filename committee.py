@@ -56,6 +56,28 @@ def _case(case_id: str) -> tuple[str, dict]:
     return label, cases[label]
 
 
+def _open_case(case_id: str) -> tuple[str, dict]:
+    """A case the committee may still work on (not withdrawn)."""
+    label, case = _case(case_id)
+    if "withdrawn" in case:
+        raise ToolError(f"{label} was withdrawn and can no longer be reviewed.")
+    return label, case
+
+
+def _verdicts() -> list[dict]:
+    return json.loads(VERDICTS_FILE.read_text()) if VERDICTS_FILE.exists() else []
+
+
+def judged_case(company: str, fy: str) -> str | None:
+    """The case label if this company and year already has a verdict and is not withdrawn."""
+    judged = {r["case"] for r in _verdicts()}
+    for label, c in _cases().items():
+        if label in judged and "withdrawn" not in c \
+                and store._path(c["company"], c["fy"]) == store._path(company, fy):
+            return label
+    return None
+
+
 def _trim(result: dict) -> dict:
     """Keep the score and rule; drop free text that could identify the company."""
     keep = ("value", "status", "zone", "rule", "weakest_component", "red_drivers")
@@ -67,7 +89,7 @@ def case_file(case_id: str) -> dict:
     Holds every score, the red flags, key figures and context, with report pages.
     Amounts are an index: current-year total assets = 100. The company is hidden on
     purpose, so judge only the facts given."""
-    label, case = _case(case_id)
+    label, case = _open_case(case_id)
     fin = store.load_financials(case["company"], case["fy"])
     res = store.compute_all(case["company"], case["fy"])
     cur, prev = fin["current_year"], fin["prior_year"]
@@ -128,13 +150,15 @@ def add_case(company: str, fy: str, sector: Sector, context: dict[str, ContextFi
                         f"not recognised: {sorted(extra)}. Fix and call add_case again.")
     cases = _cases()
     same = [k for k, c in cases.items()
-            if store._path(c["company"], c["fy"]) == store._path(company, fy)]
+            if "withdrawn" not in c
+            and store._path(c["company"], c["fy"]) == store._path(company, fy)]
     if same:
         raise ToolError(f"{name} {fy} is already {same[0]}. Existing cases are not changed, so "
                         "recorded verdicts always match the file they were based on.")
-    if len(cases) >= 26:
+    last = max((ord(k[-1]) for k in cases), default=ord("A") - 1)   # never reuse a letter
+    if last >= ord("Z"):
         raise ToolError("All 26 case letters are in use.")
-    label = f"Case {chr(ord('A') + len(cases))}"
+    label = f"Case {chr(last + 1)}"
     cases[label] = {"company": name, "fy": fy, "sector": sector, "outcome": "unknown",
                     "context": {k: ContextFigure.model_validate(context[k]).model_dump()
                                 for k in CONTEXT_FIELDS}}
@@ -169,7 +193,7 @@ def record_verdict(case_id: str, verdict: str, confidence: str, analyst_case: st
       verdict: Lend / Lend with conditions / Decline;  confidence: low / medium / high
       flag_reviews: one per RED flag: flag, judgement (real risk / false alarm / unclear), reason
       company_guess: be honest; name the company if you think you recognise it, else 'no idea'"""
-    label, case = _case(case_id)
+    label, case = _open_case(case_id)
     try:
         v = Verdict(verdict=verdict, confidence=confidence, analyst_case=analyst_case,
                     skeptic_objections=skeptic_objections, flag_reviews=flag_reviews,
@@ -187,7 +211,7 @@ def record_verdict(case_id: str, verdict: str, confidence: str, analyst_case: st
     if v.verdict == "Lend with conditions" and not v.conditions:
         raise ToolError("Verdict refused. 'Lend with conditions' needs at least one condition.")
 
-    records = json.loads(VERDICTS_FILE.read_text()) if VERDICTS_FILE.exists() else []
+    records = _verdicts()
     run = 1 + sum(r["case"] == label for r in records)
     records.append({"case": label, "run": run,
                     "recorded_at": datetime.now().isoformat(timespec="seconds"), **v.model_dump()})

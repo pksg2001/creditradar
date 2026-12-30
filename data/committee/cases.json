@@ -215,7 +215,7 @@
     "company": "Future Retail",
     "fy": "FY2019",
     "sector": "Consumer products",
-    "outcome": "unknown",
+    "outcome": "failed",
     "context": {
       "inventories": {
         "current": 5065.59,

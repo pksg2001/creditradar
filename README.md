@@ -35,7 +35,7 @@ The committee is tested only on reports published **before** trouble surfaced:
 | --- | --- | --- |
 | Jet Airways | FY2017-18 | Stopped flying, April 2019 |
 | Cox & Kings | FY2017-18 | Insolvency, October 2019 |
-| Future Retail | FY2018-19 | Default and insolvency |
+| Future Retail | FY2018-19 | Loan default in 2020, insolvency July 2022 |
 | Asian Paints | FY2017-18 | Healthy (control) |
 | Titan | FY2017-18 | Healthy (control) |
 
@@ -45,19 +45,21 @@ The committee is tested only on reports published **before** trouble surfaced:
 | --- | --- | --- | --- | --- |
 | Jet Airways | Failed | Distress | **Decline** (high confidence) | Yes |
 | Cox & Kings | Failed | **Safe** | **Decline** (medium) | No |
+| Future Retail | Failed | **Safe** (just above the line) | **Decline** (medium) | No |
 | Titan | Healthy | Safe | Lend with conditions (medium) | Yes |
 | Asian Paints | Healthy | Safe | Lend with conditions (2 runs: high, medium) | Yes |
 
-Both failed companies were declined and neither healthy company was. The most informative case is Cox & Kings: a distress score alone called it safe, while the committee declined it for negative operating cash flow, uncollected receivables, exposure to subsidiaries larger than net worth, and rising promoter pledges. Every run is in [reports/scorecard.md](reports/scorecard.md), with the full reasoning in [reports/verdicts.json](reports/verdicts.json).
+All three failed companies were declined and neither healthy company was. The most informative cases are Cox & Kings and Future Retail: a distress score alone called both safe and the model did not recognise either, yet the committee declined both. In each, reported profit was not turning into cash while short-term borrowing roughly doubled and promoter pledges rose. Every run is in [reports/scorecard.md](reports/scorecard.md), with the full reasoning in [reports/verdicts.json](reports/verdicts.json).
 
 ### Limits
 
-- **Four companies cannot establish accuracy.** This is a proof of concept.
-- **Hiding names did not fully work.** The committee saw no names, years or amounts, yet the model guessed three of the four companies correctly, so those verdicts may reflect what it already knew.
+- **Five companies cannot establish accuracy.** This is a proof of concept.
+- **Hiding names did not fully work.** The committee saw no names, years or amounts, yet the model guessed three of the five companies correctly, so those verdicts may reflect what it already knew.
 - **The cases are clear-cut:** well-known failures and strong companies, not average borrowers.
 - **No loan request was given** (amount, purpose, security), so a plain "Lend" was unlikely for any company.
 - **One model plays all three roles** in one conversation; they are not independent reviewers.
-- Future Retail is not extracted yet. One Asian Paints run may have followed another case in the same chat; it was repeated in a new chat with the same verdict.
+- **Future Retail failed later, and not only for reasons visible in this report.** COVID-19 and a legal dispute with Amazon came in between, so the verdict shows the company was already fragile, not that its failure was predicted.
+- One Asian Paints run may have followed another case in the same chat; it was repeated in a new chat with the same verdict.
 
 ## Adding a company
 
@@ -65,6 +67,8 @@ Both failed companies were declined and neither healthy company was. The most in
 2. In Claude Desktop, attach the PDF and run the `extract_financials` prompt, then `extract_governance`. The second one also creates an anonymous case file and gives its letter.
 3. In a **new chat** with web search off and nothing attached, run `credit_committee` with that letter.
 4. For a backtest, record what happened afterwards with `python backtest.py E failed` (or `healthy`), which also rebuilds the scorecard.
+
+Once a case has a verdict, its data is locked. To correct an error, run `python backtest.py withdraw E "reason"`; the case stays visible on the scorecard and the company can be added again under a new letter.
 
 Non-financial companies only: the scores do not suit banks or NBFCs.
 
@@ -76,11 +80,11 @@ Non-financial companies only: the scores do not suit banks or NBFCs.
 - [x] Evidence-linked data extraction: every figure saved with its printed page number and source; incomplete data refused
 - [x] Governance red flags with quoted evidence: pledging, related-party exposure, auditor remarks, contingent liabilities, restatements
 - [x] Thresholds anchored to Indian regulation where one exists ([docs/GOVERNANCE_RULES.md](docs/GOVERNANCE_RULES.md))
-- [x] 4 companies extracted, with a sample of figures cross-checked against the reports (Jet Airways, Cox & Kings, Titan, Asian Paints)
-- [x] 79 automated tests
-- [x] Governance extracted for all 4 companies
+- [x] 5 companies extracted, with figures cross-checked against the reports
+- [x] 84 automated tests
+- [x] Governance extracted for all 5 companies
 - [x] Credit committee workflow (Analyst, Skeptic, Chair) on anonymous case files; every RED flag must be reviewed
-- [x] Committee verdicts for all 4 cases
+- [x] Committee verdicts for all 5 cases
 - [x] Backtest scorecard
 - [ ] Baseline: the same task without CreditRadar
 

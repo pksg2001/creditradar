@@ -30,6 +30,14 @@ def _explain(err: ValidationError) -> str:
     return "Save refused. Fix these and call save_financials again:\n" + "\n".join(lines)
 
 
+def _refuse_if_judged(company: str, fy: str) -> None:
+    """Data behind a recorded verdict is locked, so the verdict always matches its evidence."""
+    import committee                    # imported here because committee imports store
+    if label := committee.judged_case(company, fy):
+        raise ToolError(f"{label} already has a verdict based on this data, so it is locked. "
+                        "To correct it, the user must first withdraw the case from the terminal.")
+
+
 def required_fields() -> dict:
     """List every figure CreditRadar needs per year, and where to find it in an annual report.
     Call this BEFORE extracting figures from a report."""
@@ -44,6 +52,7 @@ def save_financials(company: str, fy: str, unit: str, report_file: str,
     Both years come from the same report (current year and comparative prior year).
     Rejects the save if any required figure or page is missing."""
     log.info("save_financials called: %s %s", company, fy)
+    _refuse_if_judged(company, fy)
     try:
         data = CompanyData(company=company, fy=fy, unit=unit, basis=basis,
                            report_file=report_file, current_year=current_year,
@@ -98,6 +107,7 @@ def save_governance(company: str, fy: str, unit: str, pledge: dict, related_part
       restatement:   found, detail, evidence (only if found)
     Save the financials first (save_financials): governance is scored against net worth."""
     log.info("save_governance called: %s %s", company, fy)
+    _refuse_if_judged(company, fy)
     try:
         data = GovernanceData(company=company, fy=fy, unit=unit, pledge=pledge,
                               related_party=related_party, auditor=auditor,
