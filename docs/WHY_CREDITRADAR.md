@@ -11,7 +11,7 @@ An AI assistant is a capable analyst, but lenders do not let even their best ana
 | Need | Plain AI assistant with a PDF | With CreditRadar |
 | --- | --- | --- |
 | Same method every time | Defines terms its own way each time (is gold on loan "debt"? EBIT before or after exceptional items?) | Definitions fixed in code; every company measured the same way |
-| Exact maths | Beneish M needs 24 inputs and 8 sub-calculations; a language model can slip on arithmetic without anyone noticing | Tested Python (60 automated tests); same inputs always give the same answer |
+| Exact maths | Beneish M needs 24 inputs and 8 sub-calculations; a language model can slip on arithmetic without anyone noticing | Tested Python (73 automated tests); same inputs always give the same answer |
 | Same thresholds | "Is 1.3x interest cover bad?" can be answered differently on different days | Thresholds written down in one place (`ratios.py`, `forensics.py`), visible and changeable |
 | Evidence | Cites pages if asked, sometimes | Every figure must carry its printed page number and source, or the save is refused (`schema.py`) |
 | Memory | Lost when the chat ends | Saved per company and year in `data/`, reusable and version-controlled |

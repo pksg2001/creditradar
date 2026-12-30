@@ -13,12 +13,15 @@ scores and governance red flags.
 - `governance.py`: governance scoring rules, each with its basis and source
 - `schema.py`: data templates; every figure needs a page, every finding a page and quote
 - `store.py`: save/load figures and governance findings; `compute_all` runs every check
-- `prompts.py`: one-click workflows (`extract_financials`, `extract_governance`)
+- `committee.py`: anonymous case files and recorded verdicts for the credit committee
+- `backtest.py`: builds `reports/scorecard.md` from the verdicts; scoring rules are fixed in the file
+- `prompts.py`: one-click workflows (`extract_financials`, `extract_governance`, `credit_committee`)
 - `resources.py`: documents Claude can read (`creditradar://thresholds`, `creditradar://method`)
 - `docs/`: method, governance rules and design rationale
 - `raw_reports/`: annual-report PDFs and trimmed `*_key.pdf` copies (git-ignored)
 - `trim.py`: cuts a report down to the pages the committee needs
 - `data/`: extracted figures and governance findings per company and year
+- `data/committee/cases.json`: the key linking case letters to companies; no tool returns it
 - `reports/`: generated output
 - `logs/`: server log (git-ignored)
 - `tests/`: pytest tests

@@ -9,6 +9,7 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.prompts import Prompt
 from mcp.server.mcpserver.resources import FunctionResource
 
+import committee
 import forensics
 import prompts
 import ratios
@@ -35,6 +36,10 @@ mcp.add_tool(store.compute_all)
 mcp.add_tool(store.save_governance)
 mcp.add_tool(store.load_governance)
 
+# Credit committee (committee.py): anonymous case in, recorded verdict out.
+mcp.add_tool(committee.case_file)
+mcp.add_tool(committee.record_verdict)
+
 # Single calculations for quick what-ifs (ratios.py).
 mcp.add_tool(ratios.current_ratio)
 mcp.add_tool(ratios.debt_to_equity)
@@ -53,6 +58,7 @@ mcp.add_tool(forensics.beneish_m_score)
 
 mcp.add_prompt(Prompt.from_function(prompts.extract_financials))
 mcp.add_prompt(Prompt.from_function(prompts.extract_governance))
+mcp.add_prompt(Prompt.from_function(prompts.credit_committee))
 
 
 # ---------------------------------------------------------------- Resources

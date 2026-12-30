@@ -1,0 +1,214 @@
+{
+  "Case A": {
+    "company": "Cox and Kings",
+    "fy": "FY2018",
+    "sector": "Services",
+    "outcome": "failed",
+    "context": {
+      "inventories": {
+        "current": 3.93,
+        "prior": 9.45,
+        "page": 102
+      },
+      "cash_and_bank": {
+        "current": 544.79,
+        "prior": 516.14,
+        "page": 102
+      },
+      "current_investments": {
+        "current": 28.0,
+        "prior": 28.0,
+        "page": 102
+      },
+      "trade_payables": {
+        "current": 162.29,
+        "prior": 140.11,
+        "page": 102
+      },
+      "assets_held_for_sale": {
+        "current": 0,
+        "prior": 0,
+        "page": 102
+      },
+      "other_income": {
+        "current": 119.19,
+        "prior": 92.53,
+        "page": 103
+      },
+      "operating_profit_before_working_capital": {
+        "current": 307.91,
+        "prior": 295.38,
+        "page": 104
+      },
+      "loans_and_guarantees_to_subsidiaries": {
+        "current": 3113.02,
+        "prior": 3224.1,
+        "page": 137
+      },
+      "guarantees_counted_in_both_governance_checks": {
+        "current": 1687.69,
+        "prior": 1572.86,
+        "page": 137
+      }
+    }
+  },
+  "Case B": {
+    "company": "Asian Paints",
+    "fy": "FY2018",
+    "sector": "Consumer products",
+    "outcome": "healthy",
+    "context": {
+      "inventories": {
+        "current": 2178.43,
+        "prior": 2194.09,
+        "page": 150
+      },
+      "cash_and_bank": {
+        "current": 120.84,
+        "prior": 205.94,
+        "page": 150
+      },
+      "current_investments": {
+        "current": 1030.01,
+        "prior": 1315.4,
+        "page": 150
+      },
+      "trade_payables": {
+        "current": 1851.5,
+        "prior": 1671.26,
+        "page": 150
+      },
+      "assets_held_for_sale": {
+        "current": 0.92,
+        "prior": 0.57,
+        "page": 150
+      },
+      "other_income": {
+        "current": 277.5,
+        "prior": 300.17,
+        "page": 151
+      },
+      "operating_profit_before_working_capital": {
+        "current": 3081.49,
+        "prior": 2809.22,
+        "page": 154
+      },
+      "loans_and_guarantees_to_subsidiaries": {
+        "current": 6.76,
+        "prior": 6.9,
+        "page": 210
+      },
+      "guarantees_counted_in_both_governance_checks": {
+        "current": 6.76,
+        "prior": 6.9,
+        "page": 210
+      }
+    }
+  },
+  "Case C": {
+    "company": "Jet Airways",
+    "fy": "FY2018",
+    "sector": "Services",
+    "outcome": "failed",
+    "context": {
+      "inventories": {
+        "current": 481.1,
+        "prior": 498.76,
+        "page": 88
+      },
+      "cash_and_bank": {
+        "current": 1360.44,
+        "prior": 1537.54,
+        "page": 88
+      },
+      "current_investments": {
+        "current": 0,
+        "prior": 534.0,
+        "page": 88
+      },
+      "trade_payables": {
+        "current": 6433.33,
+        "prior": 4667.45,
+        "page": 88
+      },
+      "assets_held_for_sale": {
+        "current": 1728.91,
+        "prior": 0,
+        "page": 88
+      },
+      "other_income": {
+        "current": 671.84,
+        "prior": 1488.52,
+        "page": 89
+      },
+      "operating_profit_before_working_capital": {
+        "current": 446.23,
+        "prior": 1240.2,
+        "page": 90
+      },
+      "loans_and_guarantees_to_subsidiaries": {
+        "current": 2585.16,
+        "prior": 2522.79,
+        "page": 152
+      },
+      "guarantees_counted_in_both_governance_checks": {
+        "current": 176.78,
+        "prior": 164.41,
+        "page": 149
+      }
+    }
+  },
+  "Case D": {
+    "company": "Titan",
+    "fy": "FY2018",
+    "sector": "Consumer products",
+    "outcome": "healthy",
+    "context": {
+      "inventories": {
+        "current": 5749.2,
+        "prior": 4806.49,
+        "page": 122
+      },
+      "cash_and_bank": {
+        "current": 612.28,
+        "prior": 772.74,
+        "page": 122
+      },
+      "current_investments": {
+        "current": 0,
+        "prior": 374.53,
+        "page": 122
+      },
+      "trade_payables": {
+        "current": 786.32,
+        "prior": 710.66,
+        "page": 122
+      },
+      "assets_held_for_sale": {
+        "current": 0,
+        "prior": 0,
+        "page": 122
+      },
+      "other_income": {
+        "current": 86.4,
+        "prior": 64.77,
+        "page": 123
+      },
+      "operating_profit_before_working_capital": {
+        "current": 1724.79,
+        "prior": 1116.51,
+        "page": 125
+      },
+      "loans_and_guarantees_to_subsidiaries": {
+        "current": 0,
+        "prior": 0,
+        "page": 169
+      },
+      "guarantees_counted_in_both_governance_checks": {
+        "current": 0,
+        "prior": 0,
+        "page": 118
+      }
+    }
+  }
+}

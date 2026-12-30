@@ -45,16 +45,17 @@ Results: *in progress.* Future Retail has not been extracted yet.
 
 ## Status
 
-- [x] MCP server connected to Claude Desktop: 15 tools, 2 prompts, 2 resources
+- [x] MCP server connected to Claude Desktop: 17 tools, 3 prompts, 2 resources
 - [x] 6 credit ratios with RED / AMBER / GREEN status and stated rules
 - [x] Forensic scores: Altman Z'' (bankruptcy risk) and Beneish M (earnings manipulation), with the drivers behind each score
 - [x] Evidence-linked data extraction: every figure saved with its printed page number and source; incomplete data refused
 - [x] Governance red flags with quoted evidence: pledging, related-party exposure, auditor remarks, contingent liabilities, restatements
 - [x] Thresholds anchored to Indian regulation where one exists ([docs/GOVERNANCE_RULES.md](docs/GOVERNANCE_RULES.md))
 - [x] 4 companies extracted, with a sample of figures cross-checked against the reports (Jet Airways, Cox & Kings, Titan, Asian Paints)
-- [x] 60 automated tests
+- [x] 73 automated tests
 - [x] Governance extracted for all 4 companies
-- [ ] Credit committee workflow (Analyst, Skeptic, Chair)
+- [x] Credit committee workflow (Analyst, Skeptic, Chair) on anonymous case files; every RED flag must be reviewed
+- [ ] Committee verdicts for all 4 cases
 - [ ] Backtest scorecard
 
 ## Built with

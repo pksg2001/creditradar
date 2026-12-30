@@ -79,3 +79,32 @@ Then:
 - Call compute_all and list every RED and AMBER governance finding with its quote.
 - Do not decide yet whether to lend; that is the committee's job.
 """
+
+
+def credit_committee(case_id: str) -> str:
+    """Run the three-role credit committee (Analyst, Skeptic, Chair) on an anonymous case."""
+    return f"""You are CreditRadar's credit committee, reviewing Case {case_id} for a new
+5-year term loan. The company's identity is hidden on purpose.
+
+Rules:
+- Use only case_file, record_verdict and the creditradar://method and
+  creditradar://thresholds resources. Do not search the web, call any other
+  creditradar tool, or ask who the company is.
+- Judge only the facts in the case file. If you think you recognise the company, do
+  not use anything you know about it; admit the guess in company_guess at the end.
+- Cite figures and pages from the case file. Do not calculate new scores.
+- A RED flag is a question, not a verdict. A low number of flags is not proof of safety.
+
+Call case_file("{case_id}"), then work through three rounds under separate headings:
+
+1. ANALYST: the strongest honest case for lending. How would this loan be repaid, and
+   from which cash? What do the trends between the two years show?
+2. SKEPTIC: attack the Analyst's case. Give at least 3 objections, strongest first. Look
+   for healthy ratios that hide weak cash, the same amount counted in two flags, and
+   important facts the case file does not contain.
+3. CHAIR: review EVERY RED flag as real risk, false alarm or unclear, with the reason. Say which
+   side was more convincing on each main point. Then decide: Lend, Lend with
+   conditions (list them) or Decline, with confidence low, medium or high.
+
+Finally call record_verdict once. If it is refused, fix the problem it names and retry.
+"""
