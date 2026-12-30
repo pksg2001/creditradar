@@ -49,7 +49,6 @@ Rules:
   short EXACT quote (one sentence or table row) from that page.
 - If you cannot find something, say so in "detail" and quote the page you checked.
 - Amounts in INR crore, the same unit as the saved financials.
-- Read creditradar://thresholds if you need to know how findings are scored.
 
 Record these five findings:
 1. pledge: % of promoter shares pledged or encumbered at year end, the prior
@@ -87,9 +86,8 @@ def credit_committee(case_id: str) -> str:
 5-year term loan. The company's identity is hidden on purpose.
 
 Rules:
-- Use only case_file, record_verdict and the creditradar://method and
-  creditradar://thresholds resources. Do not search the web, call any other
-  creditradar tool, or ask who the company is.
+- Use only case_file and record_verdict. Every rule you need is printed in the case
+  file. Do not search the web, call any other creditradar tool, or ask who the company is.
 - Judge only the facts in the case file. If you think you recognise the company, do
   not use anything you know about it; admit the guess in company_guess at the end.
 - Cite figures and pages from the case file. Do not calculate new scores.

@@ -39,9 +39,25 @@ The committee is tested only on reports published **before** trouble surfaced:
 | Asian Paints | FY2017-18 | Healthy (control) |
 | Titan | FY2017-18 | Healthy (control) |
 
-Results: *in progress.* Future Retail has not been extracted yet.
+### Results
 
-**Known limit:** the AI model may already know from its training what happened to these companies. The Python scores are unaffected, but the committee's verdicts could be, so they should not be read as proof of prediction.
+| Company | Outcome | Altman Z'' alone | Committee verdict | Recognised by the model? |
+| --- | --- | --- | --- | --- |
+| Jet Airways | Failed | Distress | **Decline** (high confidence) | Yes |
+| Cox & Kings | Failed | **Safe** | **Decline** (medium) | No |
+| Titan | Healthy | Safe | Lend with conditions (medium) | Yes |
+| Asian Paints | Healthy | Safe | Lend with conditions (2 runs: high, medium) | Yes |
+
+Both failed companies were declined and neither healthy company was. The most informative case is Cox & Kings: a distress score alone called it safe, while the committee declined it for negative operating cash flow, uncollected receivables, exposure to subsidiaries larger than net worth, and rising promoter pledges. Every run is in [reports/scorecard.md](reports/scorecard.md), with the full reasoning in [reports/verdicts.json](reports/verdicts.json).
+
+### Limits
+
+- **Four companies cannot establish accuracy.** This is a proof of concept.
+- **Hiding names did not fully work.** The committee saw no names, years or amounts, yet the model guessed three of the four companies correctly, so those verdicts may reflect what it already knew.
+- **The cases are clear-cut:** well-known failures and strong companies, not average borrowers.
+- **No loan request was given** (amount, purpose, security), so a plain "Lend" was unlikely for any company.
+- **One model plays all three roles** in one conversation; they are not independent reviewers.
+- Future Retail is not extracted yet. One Asian Paints run may have followed another case in the same chat; it was repeated in a new chat with the same verdict.
 
 ## Status
 
@@ -52,11 +68,12 @@ Results: *in progress.* Future Retail has not been extracted yet.
 - [x] Governance red flags with quoted evidence: pledging, related-party exposure, auditor remarks, contingent liabilities, restatements
 - [x] Thresholds anchored to Indian regulation where one exists ([docs/GOVERNANCE_RULES.md](docs/GOVERNANCE_RULES.md))
 - [x] 4 companies extracted, with a sample of figures cross-checked against the reports (Jet Airways, Cox & Kings, Titan, Asian Paints)
-- [x] 73 automated tests
+- [x] 74 automated tests
 - [x] Governance extracted for all 4 companies
 - [x] Credit committee workflow (Analyst, Skeptic, Chair) on anonymous case files; every RED flag must be reviewed
-- [ ] Committee verdicts for all 4 cases
-- [ ] Backtest scorecard
+- [x] Committee verdicts for all 4 cases
+- [x] Backtest scorecard
+- [ ] Baseline: the same task without CreditRadar
 
 ## Built with
 

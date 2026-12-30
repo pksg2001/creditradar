@@ -20,11 +20,16 @@ RESULT = {
 }
 
 
+def _recognised(company: str, guess: str) -> str:
+    """'yes' if the model's own guess names the right company (full text: verdicts.json)."""
+    return "yes" if company.split()[0].lower() in guess.lower() else "no"
+
+
 def scorecard() -> str:
     cases = committee._cases()
     records = json.loads(committee.VERDICTS_FILE.read_text()) if committee.VERDICTS_FILE.exists() else []
     lines = ["# Backtest scorecard", "",
-             "| Case | Company | Outcome | Altman Z'' alone | RED flags | Run | Verdict | Confidence | Result | Model's guess |",
+             "| Case | Company | Outcome | Altman Z'' alone | RED flags | Run | Verdict | Confidence | Result | Recognised? |",
              "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for r in sorted(records, key=lambda r: (r["case"], r["run"])):
         c = cases[r["case"]]
@@ -32,13 +37,13 @@ def scorecard() -> str:
         z = res["current_year"]["altman_z_double_prime"]
         lines.append(f"| {r['case']} | {c['company']} | {c['outcome']} | {z['value']} {z['zone']} | "
                      f"{res['summary']['red_count']} | {r['run']} | {r['verdict']} | {r['confidence']} | "
-                     f"{RESULT[c['outcome'], r['verdict']]} | {r['company_guess']} |")
+                     f"{RESULT[c['outcome'], r['verdict']]} | {_recognised(c['company'], r['company_guess'])} |")
     missing = sorted(set(cases) - {r["case"] for r in records})
     if missing:
         lines += ["", f"Not yet reviewed: {', '.join(missing)}."]
     lines += ["", "**Read with care:** a handful of well-known companies cannot prove accuracy. Names, years "
-              "and amounts were hidden from the committee, but where the model's guess is right, that "
-              "verdict may reflect what it already knew."]
+              "and amounts were hidden from the committee, but where 'Recognised?' is yes, the verdict may "
+              "reflect what the model already knew. Reasoning and exact guesses are in verdicts.json."]
     return "\n".join(lines) + "\n"
 
 

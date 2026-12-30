@@ -1,0 +1,209 @@
+[
+  {
+    "case": "Case A",
+    "run": 1,
+    "recorded_at": "2026-12-30T13:50:19",
+    "verdict": "Decline",
+    "confidence": "medium",
+    "analyst_case": "Repayment would come from operating profit before working capital of 5.7 (prior 5.4, p.104), helped by collecting trade receivables of 32.9 (p.102). Profit before tax held at 5.2 (prior 5.1) despite revenue falling from 57.4 to 48.3 (p.103). Equity rose to 55.4 from 52.6, long-term borrowings fell to 5.4 from 7.5 (p.102), debt to equity is 0.66, interest coverage 3.67, DSCR 1.73, Altman Z'' 8.99, and the audit opinion is unmodified (p.99). Weakness in the trend: coverage, DSCR and current ratio all fell from the prior year.",
+    "skeptic_objections": [
+      "There is no demonstrated repayment cash: operating cash flow was -11.7 after -2.5 (p.104) while net profit was 3.2 and 3.3 (p.103). Short-term borrowings rose from 15.9 to 29.8 (p.102), so new debt appears to have covered the gap.",
+      "The healthy ratios hide weak cash. DSCR and interest coverage rest on profit, not collected cash, and DSCR 1.73 does not appear to include refinancing of the 29.8 short-term borrowings. Receivables of 32.9, up from 22.6 while revenue fell, inflate the current ratio and Altman score.",
+      "Group exposure is as large as net worth: loans and guarantees to subsidiaries are 57.3 (p.137) against equity of 55.4 (p.102). The case file says nothing about the subsidiaries' ability to repay.",
+      "Promoter pledge rose from 46.47% to 62.62% (p.54), pointing to promoter funding stress and leaving less support available.",
+      "About half of current assets is unexplained: of 90.4, the file identifies cash 10.0, receivables 32.9, investments 0.5 and inventories 0.1 (p.102). Receivable ageing, customer concentration, consolidated accounts, loan size, security and the corrigendum's content are also missing.",
+      "Flags overlap and must not be added up: guarantees of 31.1 sit in both the related-party and contingent flags (p.137), and the receivables rise drives receivable days, Beneish DSRI and much of the weak cash flow. Removing duplicates still leaves the cash, group and pledge problems."
+    ],
+    "flag_reviews": [
+      {
+        "flag": "cash_flow_quality",
+        "judgement": "real risk",
+        "reason": "Operating cash flow was negative in both years, -2.5 then -11.7 (p.104), against net profits of 3.3 and 3.2 (p.103). This is the primary repayment source."
+      },
+      {
+        "flag": "receivable_days",
+        "judgement": "real risk",
+        "reason": "Receivable days are 248.9; trade receivables rose from 22.6 to 32.9 (p.102) while revenue fell from 57.4 to 48.3 (p.103). No ageing is given to show they are collectable."
+      },
+      {
+        "flag": "beneish_m_score",
+        "judgement": "unclear",
+        "reason": "M is -1.55 against a -1.78 limit, driven by DSRI 1.734 and TATA 0.15. These largely repeat the receivables and cash flow flags, so it is not independent evidence, and the audit opinion is unmodified (p.99). It does not prove manipulation."
+      },
+      {
+        "flag": "governance.related_party",
+        "judgement": "real risk",
+        "reason": "Loans and guarantees to subsidiaries are 57.3 (p.137), 103.4% of net worth, with no evidence on the subsidiaries' ability to repay. Includes 31.1 of guarantees also counted in the contingent flag."
+      },
+      {
+        "flag": "governance.contingent",
+        "judgement": "real risk",
+        "reason": "Contingent liabilities are 64.5% of net worth (p.132), but guarantees of 31.1 (p.137) make up most of this and are already in the related-party flag. The exposure is real but should be counted once."
+      },
+      {
+        "flag": "governance.pledge",
+        "judgement": "real risk",
+        "reason": "Pledged promoter shares rose from 46.47% to 62.62% (p.54), above the 50% limit and up more than 5 points, in the same year that operating cash flow worsened."
+      },
+      {
+        "flag": "governance.restatement",
+        "judgement": "unclear",
+        "reason": "The file shows only that a corrigendum exists (p.1), not what it corrected. It could be a typographical fix or a material change; the unmodified audit opinion (p.99) gives some comfort."
+      }
+    ],
+    "chair_reasoning": "The Analyst is right that profit is stable, book leverage is moderate and the audit opinion is clean. The Skeptic wins on repayment, liquidity and group exposure. A 5-year loan needs recurring cash, but operating cash flow was -2.5 then -11.7 (p.104), while short-term borrowings rose to 29.8 from 15.9 (p.102). After removing double counting, three separate concerns remain: uncollected receivables and negative cash flow, subsidiary exposure of 57.3 against equity of 55.4, and a pledge of 62.62%. Conditions could limit new exposure but cannot create the missing repayment cash. Confidence is medium because receivable ageing, consolidated accounts, the makeup of current assets, loan size and security are absent. The creditradar method and thresholds resources could not be read in this session; the rules printed in the case file were used.",
+    "conditions": [],
+    "company_guess": "no idea"
+  },
+  {
+    "case": "Case B",
+    "run": 1,
+    "recorded_at": "2026-12-30T13:53:35",
+    "verdict": "Lend with conditions",
+    "confidence": "high",
+    "analyst_case": "Repayment would come from operating cash flow, 18.4 against 12.3 last year (p.154), which exceeded net profit of 16.4 this year (p.151). Revenue rose from 109.1 to 122.3 and profit before tax from 22.9 to 24.7 (p.151). Receivables of 9.8 (p.150) are collected in about 29 days. There is almost no existing debt: long-term borrowings 0.1 and short-term borrowings 0.0 (p.150). Current investments of 8.9 and cash of 1.0 (p.150) are a secondary source. Subsidiary exposure is 0.1 (p.210) and the audit opinion is unmodified (p.143).",
+    "skeptic_objections": [
+      "DSCR 99.06 and interest coverage 137.08 say little about the new loan. They measure almost no debt: finance costs were 0.2 (p.151) and borrowings about 0.1 (p.150). The file gives no loan size, rate, purpose or security, so capacity after the loan is untested.",
+      "Cash is leaving by a route the file does not show. Operating cash flow was 18.4 (p.154), yet cash fell from 1.8 to 1.0 and current investments from 11.4 to 8.9 (p.150). Equity rose only 6.1 (p.150) on net profit of 16.4 (p.151). Dividends, capital spending or acquisitions may explain this, but none is given, and they could compete with loan repayment.",
+      "Cash generation is less steady than the green score suggests. Prior-year operating cash flow of 12.3 (p.154) was below net profit of 15.5 (p.151), and the current year was helped by trade payables rising from 14.4 to 16.0 (p.150).",
+      "Liquidity is slipping: current ratio fell from 1.89 to 1.62 as current liabilities rose from 24.8 to 29.3 (p.150). Inventories of 18.8 are the largest identified current asset, and about 9.0 of the 47.5 is not itemised.",
+      "Smaller questions remain: 13.17% of promoter shares are pledged (p.93), AQI is 1.335 without explanation, and a business combination affected the comparison (p.152). Guarantees of 0.1 appear in both governance checks (p.210), but that double count is immaterial."
+    ],
+    "flag_reviews": [],
+    "chair_reasoning": "There are no RED flags to review. That alone is not proof of safety; the decision rests on the underlying cash. Operating cash flow was positive in both years, 12.3 then 18.4 (p.154), with almost no existing debt (p.150), so the Analyst wins on repayment source, leverage and governance. The Skeptic wins on two points: the very high DSCR and interest coverage do not test the new loan, and the file does not show where the cash went. Both can be handled through sizing, disclosure and payout restrictions. The amber pledge of 13.17% fell from 14.59% (p.93) and needs monitoring only. Confidence is high in the borrower's capacity, not in any particular loan amount, which the file omits. The creditradar method and thresholds resources could not be read in this session; the rules printed in the case file were used.",
+    "conditions": [
+      "Before approval: obtain loan amount, purpose, rate and repayment schedule, and size the loan so that DSCR including it stays at or above 1.25 even if operating cash flow falls back to the prior-year 12.3.",
+      "Before disbursement: obtain the full cash flow statement and an explanation of dividends, capital spending and acquisitions, including any planned over the loan term.",
+      "Restrict dividends and other shareholder payouts if DSCR including the new loan falls below 1.25 or an instalment is overdue.",
+      "Keep debt to equity below 1.0, and obtain lender consent for material new borrowing or for security given to other lenders.",
+      "Obtain lender consent before loans and guarantees to subsidiaries exceed 10% of net worth (currently 0.1%).",
+      "Report promoter pledge quarterly, with a credit review if it rises by more than 5 points or reaches 50% of promoter shares."
+    ],
+    "company_guess": "Possibly Asian Paints, a low-confidence guess from the consumer sector, very low debt and small promoter pledge. It was not used in the judgement."
+  },
+  {
+    "case": "Case B",
+    "run": 2,
+    "recorded_at": "2026-12-30T13:55:43",
+    "verdict": "Lend with conditions",
+    "confidence": "medium",
+    "analyst_case": "Repayment would come from operating cash flow, 18.4 against 12.3 in the prior year (p.154), not from asset sales or refinancing. Revenue rose from 109.1 to 122.3 and net profit from 15.5 to 16.4 (p.151). Long-term borrowings are only 0.1 and short-term borrowings nil (p.150), so there is little existing debt to compete with a new loan. Equity is 67.3 against total liabilities of 32.7 (p.150). Current investments of 8.9 and cash of 1.0 (p.150) are a secondary source. Cash flow quality improved from 0.79 to 1.13. The audit opinion is unmodified (p.143) and the pledge fell from 14.59% to 13.17% (p.93).",
+    "skeptic_objections": [
+      "The loan's amount, purpose, pricing, repayment profile and security are missing. Interest coverage of 137.08 and DSCR of 99.06 measure a company with almost no debt (finance costs 0.2, p.151), so they do not show whether the new loan is affordable.",
+      "Cash did not accumulate. Operating cash flow rose to 18.4 (p.154), yet cash plus current investments fell from 13.2 to 9.9 (p.150). Equity rose only 6.1 (61.2 to 67.3, p.150) against net profit of 16.4 (p.151). Dividends, capex and acquisition spending are not disclosed in the case file, so cash left for lenders is unknown.",
+      "Cash flow is volatile. Operating profit before working capital rose only 2.4 (24.2 to 26.6) while operating cash flow rose 6.1 (12.3 to 18.4, p.154). Most of the improvement therefore came from below that line, from working capital, tax or similar items, and may not repeat.",
+      "Liquidity and margins are softening beneath green statuses. The current ratio fell from 1.89 to 1.62; current liabilities rose from 24.8 to 29.3 while current assets rose only from 46.9 to 47.5 (p.150). Revenue grew faster than profit before tax (p.151).",
+      "Asset quality needs explaining. The Beneish total is green at -2.3, but AQI is 1.335 and is listed as a red driver alongside SGI and GMI. A business combination restatement (p.152) may explain it, but the case file does not confirm this.",
+      "The green scores are not independent evidence. Debt to equity, interest coverage and DSCR largely repeat one fact, that debt is negligible. Separately, guarantees of 0.1 (p.210) are counted in both governance checks, though the amount is immaterial."
+    ],
+    "flag_reviews": [],
+    "chair_reasoning": "The case file lists no RED flags, so there are none to review; that is not treated as proof of safety. The Analyst was more convincing on earnings, leverage and the existence of a cash repayment source: operating cash flow was positive in both years (12.3 and 18.4, p.154) and borrowings are negligible (p.150). The Skeptic was more convincing on loan affordability, because existing coverage ratios exclude the new loan, and on where cash went, because liquid funds fell from 13.2 to 9.9 (p.150) despite stronger operating cash flow. The AQI of 1.335 and the 13.17% pledge (p.93) are unclear matters to check rather than reasons to decline. The weaknesses can be handled through sizing, information and covenants, so the decision is to lend with conditions. Confidence is medium because loan terms, capex, dividends and forecasts are missing and only two years are shown. The method and thresholds resources could not be read in this session; the rules printed in the case file were used instead.",
+    "conditions": [
+      "Size the loan so that total annual principal and interest is covered at least 1.25 times by the weaker year's operating cash flow of 12.3 (p.154), and re-test after maintenance capex.",
+      "Before approval, obtain the loan amount, purpose, pricing, repayment schedule and security, plus five-year projections with a downside case.",
+      "Before first drawdown, obtain a cash bridge for both years covering capex, acquisitions, dividends and tax, explaining the fall in cash and current investments from 13.2 to 9.9 (p.150).",
+      "Before first drawdown, obtain an explanation of the AQI of 1.335, including goodwill and intangibles and the effect of the business combination (p.152).",
+      "Amortising repayments over the five years, with no bullet repayment.",
+      "Covenants tested at least half-yearly: DSCR of at least 1.25 including this loan, current ratio of at least 1.25, and a limit on additional debt.",
+      "No dividends or other distributions while a covenant is breached or a payment is overdue.",
+      "Report promoter pledge changes promptly, with a lender review if the pledge rises more than 5 points from 13.17% (p.93)."
+    ],
+    "company_guess": "Possibly Asian Paints (standalone accounts, around FY2018-19), low to moderate confidence. Guess based on the sector, scale-free margins, very low debt, promoter pledge and business combination restatement. It was not used in the judgement."
+  },
+  {
+    "case": "Case C",
+    "run": 1,
+    "recorded_at": "2026-12-30T13:59:54",
+    "verdict": "Decline",
+    "confidence": "high",
+    "analyst_case": "Repayment would come from operating cash flow, which rose from 7.7 to 13.6 (p.90), with assets held for sale of 13.8 (p.88) as a second source. Revenue grew from 172.4 to 186.3 (p.89), customers pay in about 20 days, long-term borrowings fell from 55.7 to 40.7 (p.88), the audit opinion is unmodified, no CARO default is reported, there is no pledge, and the prior year was profitable (11.9, p.89) with DSCR of 1.11. The case depends on the current loss being temporary.",
+    "skeptic_objections": [
+      "Existing debt already exceeds repayment capacity: current maturities of 24.9 (p.117) and finance costs of 6.7 (p.89) compare with operating cash flow of 13.6 (p.90) and cash of 10.9 (p.88). DSCR is 0.18 before any new loan.",
+      "The improved operating cash flow is not earned cash. Operating profit before working capital fell from 9.9 to 3.6 (p.90), while trade payables rose by 14.2, from 37.3 to 51.5 (p.88), more than the whole 13.6 of operating cash flow. Suppliers appear to be funding the business.",
+      "There is no equity cushion: total equity worsened from -51.8 to -57.9 and liabilities are 157.9 against assets of 100 (p.88). The auditor's report carries a going-concern doubt (p.81).",
+      "The prior-year profit is weak evidence of earning power: profit before tax of 11.9 equalled other income of 11.9 (p.89). Other income then fell to 5.4 and the company made a 6.1 loss.",
+      "The healthier-looking ratios mislead. The current ratio rose from 0.46 to 0.50, but current assets rose 13.7 while assets held for sale rose from 0 to 13.8 (p.88); cash and current investments both fell. Receivable days and the Beneish score say nothing about ability to repay.",
+      "Flags overlap: guarantees of 1.4 (p.149) are in both the related-party and contingent checks, and negative equity drives several flags. Removing the overlap leaves the cash shortfall and negative equity unchanged.",
+      "Key facts are missing: loan size, purpose and security, existing charges, the full maturity schedule, total contingent liabilities, payables ageing, sale terms for the held assets, cash forecasts and any committed equity support."
+    ],
+    "flag_reviews": [
+      {
+        "flag": "altman_z_double_prime",
+        "judgement": "real risk",
+        "reason": "-3.67 against a distress line of 4.35, down from -1.77. It overlaps with the liquidity, equity and earnings flags, so it confirms them rather than adding a separate problem."
+      },
+      {
+        "flag": "current_ratio",
+        "judgement": "real risk",
+        "reason": "Current assets of 56.4 against current liabilities of 113.5 (p.88). Fast customer collection makes a low ratio more tolerable, but cash is only 10.9 against 24.9 of current maturities (p.117)."
+      },
+      {
+        "flag": "debt_to_equity",
+        "judgement": "real risk",
+        "reason": "The ratio is null because equity is negative, at -57.9 versus -51.8 the year before (p.88). Liabilities of 157.9 exceed assets of 100, so lenders have no book equity cushion."
+      },
+      {
+        "flag": "dscr",
+        "judgement": "real risk",
+        "reason": "0.18, down from 1.11. Current maturities rose from 14.9 to 24.9 (p.117), and operating cash flow of 13.6 (p.90) does not cover them even before interest."
+      },
+      {
+        "flag": "interest_coverage",
+        "judgement": "real risk",
+        "reason": "0.09, down from 2.74. Finance costs were stable at 6.7 versus 6.8 (p.89), so the collapse came from earnings, not from higher interest."
+      },
+      {
+        "flag": "governance.auditor",
+        "judgement": "real risk",
+        "reason": "Going-concern doubt and an emphasis of matter are reported (p.81). The opinion is unmodified and no CARO default is reported, but the doubt fits the negative equity and weak debt cover."
+      },
+      {
+        "flag": "governance.contingent",
+        "judgement": "unclear",
+        "reason": "The value is null and the total amount is not given (p.145), so the flag may reflect only negative net worth. The only amount shown is 1.4 of guarantees (p.149), also counted in the related-party check."
+      },
+      {
+        "flag": "governance.related_party",
+        "judgement": "real risk",
+        "reason": "Loans and guarantees to subsidiaries are 20.7 (p.152), nearly twice cash of 10.9 (p.88), at a company with negative equity. The ratio is null, 1.4 overlaps with contingent liabilities, and recoverability is not disclosed."
+      }
+    ],
+    "chair_reasoning": "The Skeptic was more convincing on repayment, cash quality, equity and earnings. The Analyst was right on receivable collection, lower long-term borrowings and the absence of a reported default. Operating cash flow of 13.6 cannot meet 24.9 of current maturities plus 6.7 of finance costs, and the rise in payables of 14.2 exceeds that whole cash flow. Selling the 13.8 of held assets would help once but would not provide five years of repayment. The eight flags reduce to about four underlying problems, yet each main problem is serious on its own. Conditions would not fix this, because the proposal needs new equity and restored operating earnings before a term loan can be serviced. Reconsider after equity is injected, asset sales complete, maturities are refinanced and earnings cover debt service. The method and thresholds resources could not be opened, so the rules printed in the case file were used.",
+    "conditions": [],
+    "company_guess": "Jet Airways (India), FY2017-18, fairly confident from the pattern of the figures. The guess was not used in the decision, which rests only on the case file."
+  },
+  {
+    "case": "Case D",
+    "run": 1,
+    "recorded_at": "2026-12-30T14:02:02",
+    "verdict": "Lend with conditions",
+    "confidence": "medium",
+    "analyst_case": "Repayment would come from operating cash. Operating profit before working capital rose from 11.9 to 18.4 (p.125), revenue from 137.2 to 166.2 and net profit from 8.1 to 12.4 (p.123). Equity rose from 45.9 to 55.3, short-term borrowings fell from 19.9 to 17.1 and there is no long-term debt (p.122). Operating cash flow fell to 3.2 from 18.8, but the two years together total 22.0 against net profit of 20.5 (p.123, 125). Governance checks are all GREEN, with no pledge (p.69) and an unmodified audit opinion (p.117).",
+    "skeptic_objections": [
+      "Profit did not become cash this year: operating cash flow fell from 18.8 to 3.2 while net profit rose from 8.1 to 12.4 (p.123, 125). A term loan is repaid from cash, and inventory grew by 10.0, from 51.2 to 61.2 (p.122).",
+      "DSCR of 27.69 and interest coverage of 33.94 say little about a new term loan. There are no current maturities of long-term debt (p.153) and finance costs are only 0.5 (p.123), so scheduled principal is absent, and the 17.1 of short-term borrowings (p.122) is not tested.",
+      "The current ratio of 1.78 rests on inventory: 61.2 of 77.4 current assets. Everything else is 16.2 against current liabilities of 43.6 (p.122). Cash plus current investments fell from 12.2 to 6.5.",
+      "The gap of 9.2 between net profit of 12.4 and operating cash flow of 3.2 drives both the AMBER cash flow quality (0.26) and TATA (0.092) in the RED M-score. It is one problem counted twice, not two independent warnings, but it is still unexplained.",
+      "The file lacks loan amount, purpose, pricing and security, capex, dividends, inventory ageing and valuation, short-term facility terms, and forecasts. About 18.1 of current liabilities is neither borrowings nor trade payables and is not explained (p.122)."
+    ],
+    "flag_reviews": [
+      {
+        "flag": "beneish_m_score",
+        "judgement": "unclear",
+        "reason": "M is -1.38 against a -1.78 limit. DSRI (1.381) looks like a false alarm: receivables rose only from 1.2 to 2.1 on revenue of 166.2, or 4.51 days (p.122, 123). SGI (1.211) reflects revenue growth, which is not itself evidence of manipulation. TATA (0.092) reflects a real gap between net profit of 12.4 and operating cash flow of 3.2 (p.123, 125), alongside a 10.0 rise in inventory (p.122). The file has no inventory ageing or valuation data, so stocking for growth cannot be told apart from slow or overvalued stock."
+      }
+    ],
+    "chair_reasoning": "The Analyst wins on earnings, leverage and governance: operating profit before working capital is 18.4 (p.125), debt to equity is 0.31, and all governance checks are GREEN. The Skeptic wins on cash conversion, liquidity and the limited meaning of the 27.69 DSCR. One weak cash year after a strong one (3.2 after 18.8, p.125) supports conditions rather than refusal, but the 10.0 inventory build must be explained before any money is paid out. Confidence is medium because loan size, capex, dividends and inventory quality are missing. The method and thresholds resources could not be opened, so the rules printed in the case file were used.",
+    "conditions": [
+      "Before disbursement: independent inventory check covering ageing, valuation and physical count, with a satisfactory explanation of the rise from 51.2 to 61.2.",
+      "Before disbursement: obtain the loan purpose, capex and dividend plans, short-term facility terms and a breakdown of the roughly 18.1 of other current liabilities.",
+      "Size the loan so that DSCR including its principal is at least 1.25 on average two-year operating cash flow after capex, and show how payments would be met in a repeat of the 3.2 year.",
+      "Covenant: DSCR including the new loan's principal of at least 1.25, tested annually on actual operating cash flow.",
+      "Covenant: current ratio of at least 1.5 and debt to equity below 1.0.",
+      "No dividends if a covenant is breached or operating cash flow is negative.",
+      "Quarterly reporting of inventory, receivables, cash and short-term borrowings; review if cash flow quality stays below 0.7 for a second year.",
+      "Suitable security, and no use of the term loan to fund routine inventory."
+    ],
+    "company_guess": "Possibly Titan Company (India), around FY2019, low to medium certainty. The guess comes from the pattern of sector, inventory, revenue and borrowings. It was not verified and was not used in the judgement."
+  }
+]

@@ -83,3 +83,10 @@ def test_scorecard_shows_every_run_and_missing_cases():
     verdict("A"), verdict("A", verdict="Lend")
     text = backtest.scorecard()
     assert text.count("| Case A |") == 2 and "Not yet reviewed: Case B, Case C, Case D" in text
+
+
+def test_scorecard_marks_a_correct_guess_as_recognised():
+    company = committee._cases()["Case A"]["company"]
+    verdict("A"), verdict("A", company_guess=f"Possibly {company}")
+    rows = [r for r in backtest.scorecard().splitlines() if r.startswith("| Case A |")]
+    assert rows[0].endswith("| no |") and rows[1].endswith("| yes |")
