@@ -15,6 +15,7 @@ scores and governance red flags.
 - `store.py`: save/load figures and governance findings; `compute_all` runs every check
 - `committee.py`: creates anonymous case files (`add_case`) and records verdicts for the credit committee
 - `backtest.py`: builds `reports/scorecard.md` from the verdicts; scoring rules are fixed in the file
+- `memos.py`: writes `reports/memos/` from recorded verdicts
 - `prompts.py`: one-click workflows (`extract_financials`, `extract_governance`, `credit_committee`)
 - `resources.py`: documents Claude can read (`creditradar://thresholds`, `creditradar://method`)
 - `docs/`: method, governance rules and design rationale

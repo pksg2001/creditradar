@@ -1,4 +1,3 @@
-mcp[cli]
-pdfplumber
-pandas
+mcp[cli]>=2.3,<3
+pypdf
 pytest

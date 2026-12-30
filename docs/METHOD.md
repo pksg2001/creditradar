@@ -21,9 +21,11 @@ CreditRadar judges a borrower the way a bank's credit committee does: on numbers
 | Governance | Pledging, related-party exposure, auditor, contingent liabilities, restatements | Can we trust the people and the numbers? |
 
 ## How the committee works
-1. **Analyst** extracts figures and governance findings with evidence, then runs every check.
-2. **Skeptic** challenges the analyst: which RED flags are real, which are false alarms, and what the numbers do not show.
-3. **Chair** weighs both and decides: Lend, Lend with conditions, or Decline, with conditions and the evidence behind them.
+The committee sees an anonymous case file: no name, year or rupee amounts.
+
+1. **Analyst** makes the strongest honest case for lending.
+2. **Skeptic** challenges the analyst: which healthy-looking numbers mislead, what is counted twice, and what the case file does not show.
+3. **Chair** reviews every RED flag, weighs both sides and decides: Lend, Lend with conditions, or Decline, with conditions and the evidence behind them.
 
 ## How the thresholds were chosen
 See [GOVERNANCE_RULES.md](GOVERNANCE_RULES.md): each governance rule is anchored to Indian regulation, defined by auditing categories, or labelled as analyst judgement.
