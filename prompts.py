@@ -2,6 +2,7 @@
 
 Tools = functions Claude calls. Prompts = instructions the user starts with one click.
 """
+import committee
 
 
 def extract_financials(company: str, fy: str) -> str:
@@ -37,7 +38,8 @@ The {company} annual report for {fy} is attached. Use the creditradar tools.
 
 def extract_governance(company: str, fy: str) -> str:
     """Analyst step 2: read the report's notes and auditor's report, record the five
-    governance findings with quotes, and rerun every CreditRadar check."""
+    governance findings with quotes, rerun every check and create the anonymous case."""
+    context_list = "\n".join(f"  - {k}: {v}" for k, v in committee.CONTEXT_FIELDS.items())
     return f"""You are the Analyst for CreditRadar, an AI credit committee.
 The {company} annual report for {fy} is attached; its financial figures are already
 saved. Now read the TEXT of the report for governance warning signs.
@@ -76,7 +78,13 @@ Then:
 - Call save_governance with company "{company}" and fy "{fy}". If refused, read the
   error, fix it and try again.
 - Call compute_all and list every RED and AMBER governance finding with its quote.
-- Do not decide yet whether to lend; that is the committee's job.
+- Collect these nine context figures (current year, prior year, printed page), in the same
+  unit as the saved financials. Record 0 if the report shows none:
+{context_list}
+- Call add_case with the closest broad sector and the nine figures. If it says the company
+  already has a case, leave it as it is. Tell the user the case letter.
+- Do not decide whether to lend, and do not run the committee in this chat: it must not
+  know the company's name.
 """
 
 

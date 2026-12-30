@@ -24,6 +24,25 @@ INDEXED_FIGURES = ("revenue", "profit_before_tax", "net_profit", "finance_costs"
                    "current_liabilities", "total_liabilities", "total_equity",
                    "long_term_borrowings", "short_term_borrowings", "current_maturities_ltd")
 
+# The same context is collected for every company, so no case gets special treatment.
+CONTEXT_FIELDS = {
+    "inventories": "Inventories (balance sheet)",
+    "cash_and_bank": "Cash and cash equivalents + other current bank balances",
+    "current_investments": "Current investments",
+    "trade_payables": "Trade payables, all categories",
+    "assets_held_for_sale": "Assets classified as held for sale",
+    "other_income": "Other income (P&L)",
+    "operating_profit_before_working_capital":
+        "Operating profit before working capital changes (cash flow statement)",
+    "loans_and_guarantees_to_subsidiaries":
+        "Loans, advances and guarantees given to subsidiaries only, gross of provisions",
+    "guarantees_counted_in_both_governance_checks":
+        "Guarantees included in BOTH the related-party and the contingent findings",
+}
+
+Sector = Literal["Consumer products", "Services", "Industrials", "Materials", "Healthcare",
+                 "Technology", "Infrastructure"]
+
 
 def _cases() -> dict:
     return json.loads(CASES_FILE.read_text())
@@ -85,6 +104,43 @@ def case_file(case_id: str) -> dict:
         },
         "red_flags": res["summary"]["red_flags"],
     }
+
+
+class ContextFigure(BaseModel):
+    current: float
+    prior: float
+    page: int = Field(ge=1, description="Page number PRINTED on the annual report page")
+
+
+def add_case(company: str, fy: str, sector: Sector, context: dict[str, ContextFigure]) -> dict:
+    """Create the anonymous case file for a company, once save_financials and
+    save_governance are done. Gives it the next free letter.
+      sector:  the closest broad sector (kept broad so it does not identify the company)
+      context: all nine figures listed in the extract_governance prompt, each with current,
+               prior and printed page, in the same unit as the saved financials
+    The real-world outcome is NOT recorded here; the user sets it later from the terminal."""
+    fy = store.normalise_fy(fy)
+    name = store.load_financials(company, fy)["company"]
+    store.load_governance(company, fy)               # raises a clear error if missing
+    missing, extra = set(CONTEXT_FIELDS) - set(context), set(context) - set(CONTEXT_FIELDS)
+    if missing or extra:
+        raise ToolError(f"Case refused. Missing context: {sorted(missing)}; "
+                        f"not recognised: {sorted(extra)}. Fix and call add_case again.")
+    cases = _cases()
+    same = [k for k, c in cases.items()
+            if store._path(c["company"], c["fy"]) == store._path(company, fy)]
+    if same:
+        raise ToolError(f"{name} {fy} is already {same[0]}. Existing cases are not changed, so "
+                        "recorded verdicts always match the file they were based on.")
+    if len(cases) >= 26:
+        raise ToolError("All 26 case letters are in use.")
+    label = f"Case {chr(ord('A') + len(cases))}"
+    cases[label] = {"company": name, "fy": fy, "sector": sector, "outcome": "unknown",
+                    "context": {k: ContextFigure.model_validate(context[k]).model_dump()
+                                for k in CONTEXT_FIELDS}}
+    CASES_FILE.write_text(json.dumps(cases, indent=2))
+    return {"created": label, "next": f"Open a NEW chat and run credit_committee with "
+                                      f"{label[-1]}. This chat knows the company's name."}
 
 
 class FlagReview(BaseModel):

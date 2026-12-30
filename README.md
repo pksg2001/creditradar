@@ -59,16 +59,25 @@ Both failed companies were declined and neither healthy company was. The most in
 - **One model plays all three roles** in one conversation; they are not independent reviewers.
 - Future Retail is not extracted yet. One Asian Paints run may have followed another case in the same chat; it was repeated in a new chat with the same verdict.
 
+## Adding a company
+
+1. Trim the annual report to its key pages with `trim.py`.
+2. In Claude Desktop, attach the PDF and run the `extract_financials` prompt, then `extract_governance`. The second one also creates an anonymous case file and gives its letter.
+3. In a **new chat** with web search off and nothing attached, run `credit_committee` with that letter.
+4. For a backtest, record what happened afterwards with `python backtest.py E failed` (or `healthy`), which also rebuilds the scorecard.
+
+Non-financial companies only: the scores do not suit banks or NBFCs.
+
 ## Status
 
-- [x] MCP server connected to Claude Desktop: 17 tools, 3 prompts, 2 resources
+- [x] MCP server connected to Claude Desktop: 18 tools, 3 prompts, 2 resources
 - [x] 6 credit ratios with RED / AMBER / GREEN status and stated rules
 - [x] Forensic scores: Altman Z'' (bankruptcy risk) and Beneish M (earnings manipulation), with the drivers behind each score
 - [x] Evidence-linked data extraction: every figure saved with its printed page number and source; incomplete data refused
 - [x] Governance red flags with quoted evidence: pledging, related-party exposure, auditor remarks, contingent liabilities, restatements
 - [x] Thresholds anchored to Indian regulation where one exists ([docs/GOVERNANCE_RULES.md](docs/GOVERNANCE_RULES.md))
 - [x] 4 companies extracted, with a sample of figures cross-checked against the reports (Jet Airways, Cox & Kings, Titan, Asian Paints)
-- [x] 74 automated tests
+- [x] 79 automated tests
 - [x] Governance extracted for all 4 companies
 - [x] Credit committee workflow (Analyst, Skeptic, Chair) on anonymous case files; every RED flag must be reviewed
 - [x] Committee verdicts for all 4 cases

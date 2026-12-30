@@ -37,6 +37,7 @@ mcp.add_tool(store.save_governance)
 mcp.add_tool(store.load_governance)
 
 # Credit committee (committee.py): anonymous case in, recorded verdict out.
+mcp.add_tool(committee.add_case)
 mcp.add_tool(committee.case_file)
 mcp.add_tool(committee.record_verdict)
 

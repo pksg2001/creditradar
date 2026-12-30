@@ -8,8 +8,11 @@ from mcp.server.mcpserver.exceptions import ToolError
 import backtest
 import committee
 import resources
+import store
+from tests.test_governance import findings
+from tests.test_store import year
 
-CASES = ["A", "B", "C", "D"]
+CASES = [label[-1] for label in committee._cases()]
 
 
 @pytest.fixture(autouse=True)
@@ -22,6 +25,7 @@ def test_case_file_hides_identity_and_outcome(case_id):
     raw = json.dumps(committee.case_file(case_id))
     assert "Tata" not in raw                      # TATA in capitals is a Beneish index
     text = raw.lower()
+    assert committee._cases()[f"Case {case_id}"]["company"].lower() not in text
     for word in ("jet", "airways", "goyal", "cox", "kings", "kerkar", "titan", "asian",
                  "paints", "gold", "fy20", "2017", "2018", "crore", "lakh", "outcome", "healthy"):
         assert not re.search(rf"\b{word}", text), word
@@ -82,7 +86,7 @@ def test_unknown_case():
 def test_scorecard_shows_every_run_and_missing_cases():
     verdict("A"), verdict("A", verdict="Lend")
     text = backtest.scorecard()
-    assert text.count("| Case A |") == 2 and "Not yet reviewed: Case B, Case C, Case D" in text
+    assert text.count("| Case A |") == 2 and "Not yet reviewed: Case B" in text
 
 
 def test_scorecard_marks_a_correct_guess_as_recognised():
@@ -90,3 +94,53 @@ def test_scorecard_marks_a_correct_guess_as_recognised():
     verdict("A"), verdict("A", company_guess=f"Possibly {company}")
     rows = [r for r in backtest.scorecard().splitlines() if r.startswith("| Case A |")]
     assert rows[0].endswith("| no |") and rows[1].endswith("| yes |")
+
+
+# ---------------------------------------------------------------- adding a new company
+@pytest.fixture
+def new_company(tmp_path, monkeypatch):
+    """A temporary data folder holding one fully extracted company and no cases."""
+    monkeypatch.setattr(store, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(committee, "CASES_FILE", tmp_path / "cases.json")
+    (tmp_path / "cases.json").write_text("{}")
+    store.save_financials("New Co", "FY2020", "INR crore", "n.pdf", year(), year())
+    store.save_governance("New Co", "FY2020", "INR crore", **findings())
+
+
+CONTEXT = {k: {"current": 10, "prior": 5, "page": 9} for k in committee.CONTEXT_FIELDS}
+
+
+def test_add_case_creates_an_anonymous_case(new_company):
+    assert committee.add_case("New Co", "2019-20", "Industrials", CONTEXT)["created"] == "Case A"
+    f = committee.case_file("A")
+    assert f["context"]["inventories"]["current"] == 1.0          # 10 of 1000 total assets
+    assert "New Co" not in json.dumps(f)
+
+
+def test_add_case_needs_all_nine_figures(new_company):
+    with pytest.raises(ToolError, match="inventories"):
+        committee.add_case("New Co", "FY2020", "Industrials",
+                           {k: v for k, v in CONTEXT.items() if k != "inventories"})
+
+
+def test_add_case_needs_extraction_first(new_company):
+    with pytest.raises(ToolError, match="No saved data"):
+        committee.add_case("Other Co", "FY2020", "Industrials", CONTEXT)
+
+
+def test_existing_case_is_never_overwritten(new_company):
+    committee.add_case("New Co", "FY2020", "Industrials", CONTEXT)
+    with pytest.raises(ToolError, match="already Case A"):
+        committee.add_case("NEW CO", "FY2020", "Industrials", CONTEXT)
+
+
+def test_outcome_only_after_a_verdict_and_only_once(new_company):
+    committee.add_case("New Co", "FY2020", "Industrials", CONTEXT)
+    with pytest.raises(SystemExit, match="no verdict"):
+        backtest.set_outcome("A", "failed")
+    verdict("A")
+    assert "not scored" in backtest.scorecard()
+    backtest.set_outcome("A", "failed")
+    assert "| caught |" in backtest.scorecard()
+    with pytest.raises(SystemExit, match="already"):
+        backtest.set_outcome("A", "healthy")
